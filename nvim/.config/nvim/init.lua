@@ -256,7 +256,7 @@ vim.cmd([[cnoreabbrev q! bdelete!]])
 vim.cmd([[cnoreabbrev wq w \| bdelete]])
 vim.keymap.set("n", "<leader>qq", "<cmd>qa<CR>", { silent = true, desc = "Quit all" })
 
-vim.cmd.colorscheme("stark")
+vim.cmd.colorscheme("neon")
 require("rainbow")
 
 
@@ -315,10 +315,10 @@ require("lazy").setup({
     config = function()
       local c = {
         bg     = "none",
-        fg     = "#CFE9F7",
-        dim    = "#4A6B7C",
-        accent = "#37D8FF",
-        mid    = "#FF4D3D",
+        fg     = "#F5E6FF",
+        dim    = "#7A5C99",
+        accent = "#FF2E97",
+        mid    = "#FFD23F",
       }
       require("lualine").setup({
         options = {

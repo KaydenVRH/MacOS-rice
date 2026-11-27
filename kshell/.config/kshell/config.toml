@@ -30,13 +30,13 @@ icon_font_size  = 19
 # "$foreground", "$dim", "$mid", "$background" — resolved from [theme] below,
 # so the theme switcher only has to rewrite that section.
 [theme]
-name = "Stark"
-accent = "#37D8FF"
-highlight = "#E6F6FF"
-foreground = "#CFE9F7"
-dim = "#4A6B7C"
-mid = "#FF4D3D"
-background = "#05090FAA"
+name = "Neon"
+accent = "#FF2E97"
+highlight = "#00F0FF"
+foreground = "#F5E6FF"
+dim = "#7A5C99"
+mid = "#FFD23F"
+background = "#0B0418AA"
 
 # Script launcher (trigger with `kshell trigger script_launcher_toggle`)
 [script_launcher]
@@ -664,7 +664,7 @@ background     = "#002130AA"
 name           = "Stark"
 kitty          = "stark.conf"
 nvim           = "stark"
-wallpaper      = "~/dotfiles/wallpapers/monochrome.jpg"
+wallpaper      = "~/dotfiles/wallpapers/stark.png"
 shader         = "stark"
 accent         = "#37D8FF"
 highlight      = "#E6F6FF"
@@ -672,6 +672,38 @@ foreground     = "#CFE9F7"
 dim            = "#4A6B7C"
 mid            = "#FF4D3D"
 background     = "#05090FAA"
+
+[[theme_launcher.themes]]
+# Arcane: violet spellglow on an indigo night, rose highlights, spectral cyan
+# sparks. The wallpaper is a live summoning circle (an lwp Metal shader); the
+# shell gets particles — sparks trail the pointer, menus open in a burst.
+name           = "Arcane"
+kitty          = "arcane.conf"
+nvim           = "arcane"
+wallpaper      = "~/dotfiles/wallpapers/arcane.png"
+shader         = "arcane"
+accent         = "#B56CFF"
+highlight      = "#FF7AD9"
+foreground     = "#ECDFFF"
+dim            = "#7D6A9E"
+mid            = "#7DF0FF"
+background     = "#0D0716AA"
+
+[[theme_launcher.themes]]
+# Neon: a synthwave city at night. Hot magenta and electric cyan on purple-black,
+# sunset yellow. The wallpaper is a live lwp shader (striped sun, skyline, grid
+# floor, VHS tracking); the shell gets neon tubes and tape glitches.
+name           = "Neon"
+kitty          = "neon.conf"
+nvim           = "neon"
+wallpaper      = "~/dotfiles/wallpapers/neon.png"
+shader         = "neon"
+accent         = "#FF2E97"
+highlight      = "#00F0FF"
+foreground     = "#F5E6FF"
+dim            = "#7A5C99"
+mid            = "#FFD23F"
+background     = "#0B0418AA"
 [border]
 # Toggle at runtime with `kshell trigger border_toggle`.
 enabled   = true
@@ -711,6 +743,8 @@ opacity = 0.8
 mirror  = 0.35          # reflection under the baseline; 0 turns it off
 fade    = 0.5           # seconds to fade in and out
 display = "all"         # all | main
+placement = "bar"      # screen (strip along the bottom) | bar (behind the bar's widgets)
+bar_opacity = 0.2       # how strong the bars are inside the bar
 
 # Notifications. kshell keeps its own notification centre: a sidebar on the right
 # edge (j/k to walk, enter to open, x dismiss, C clear) and a card that slides out
