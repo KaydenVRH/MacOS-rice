@@ -90,6 +90,14 @@ padding   = 10
 
 # ─────────────────────────────── right ──────────────────────────────
 
+# Keep-awake: click the cup to stop the Mac and display sleeping (it lights up
+# while on); click again to let them. Also `kshell trigger keep_awake_toggle`.
+[[bar.right]]
+type       = "caffeine"
+icon_color = "$dim"
+on_color   = "$mid"
+padding    = 6
+
 [[bar.right]]
 type     = "js"
 file     = "~/programs/projects/kshell/scripts/widgets/git_branch.js"
