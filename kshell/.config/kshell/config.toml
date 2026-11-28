@@ -683,7 +683,7 @@ background     = "#05090FAA"
 
 [[theme_launcher.themes]]
 # Arcane: violet spellglow on an indigo night, rose highlights, spectral cyan
-# sparks. The wallpaper is a live summoning circle (an lwp Metal shader); the
+# sparks. The wallpaper is a live astrolabe sigil (an lwp Metal shader); the
 # shell gets particles — sparks trail the pointer, menus open in a burst.
 name           = "Arcane"
 kitty          = "arcane.conf"
