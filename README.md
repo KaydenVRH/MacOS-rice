@@ -22,7 +22,7 @@ With GNU Stow installed, packages can be linked from this directory with:
 
 ```sh
 cd ~/dotfiles
-stow -t "$HOME" aerospace ghostty herdr kitty kshell nvim sketchybar tmux
+stow -t "$HOME" aerospace claude ghostty herdr kitty kshell nvim sketchybar tmux
 ```
 
 This repo assumes shared assets remain at `~/dotfiles`, as referenced by some
