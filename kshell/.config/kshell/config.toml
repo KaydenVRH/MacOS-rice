@@ -712,6 +712,42 @@ foreground     = "#F5E6FF"
 dim            = "#7A5C99"
 mid            = "#FFD23F"
 background     = "#0B0418AA"
+
+[[theme_launcher.themes]]
+# Eclipse: the sky at totality. The sun's gold and moonlit silver on midnight,
+# the corona's ember. The wallpaper is a live eclipse (an lwp shader); panels
+# have a crescent bitten out and wax open behind a sliding moon, the frame is
+# starlit, and the pointer sheds star dust.
+name           = "Eclipse"
+kitty          = "eclipse.conf"
+nvim           = "eclipse"
+wallpaper      = "~/dotfiles/wallpapers/eclipse.png"
+shader         = "eclipse"
+accent         = "#E9C46A"
+highlight      = "#C8D3F5"
+foreground     = "#E6E9F5"
+dim            = "#6A7193"
+mid            = "#FF9E5E"
+background     = "#070A18AA"
+
+[[theme_launcher.themes]]
+# Abyss: the deep sea, lit only by what lives there. Bioluminescent teal and
+# jellyfish violet on black water, plankton green. The wallpaper is a live
+# deep (an lwp shader: light shafts, jellyfish, caustics); panels rise from
+# the deep with rippling edges and sink into bubbles, and the pointer trails
+# bubbles.
+name           = "Abyss"
+kitty          = "abyss.conf"
+nvim           = "abyss"
+wallpaper      = "~/dotfiles/wallpapers/abyss.png"
+shader         = "abyss"
+accent         = "#2EE6D6"
+highlight      = "#8C7BFF"
+foreground     = "#D2F4F1"
+dim            = "#3F6E7A"
+mid            = "#5CFFB8"
+background     = "#020C14AA"
+
 [border]
 # Toggle at runtime with `kshell trigger border_toggle`.
 enabled   = true
