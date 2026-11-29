@@ -721,15 +721,17 @@ background     = "#0B0418AA"
 
 [[theme_launcher.themes]]
 # Eclipse: the sky at totality. The sun's gold and moonlit silver on midnight,
-# the corona's ember. The wallpaper is a live eclipse (an lwp shader); panels
+# the corona's ember. The wallpaper is Solar Slate (an lwp shader: the panels'
+# slate glass hung in the sky round a crescent sun, washed gold as rings of
+# sunlight roll out across them; the old eclipse is `lwp set-builtin eclipse`); panels
 # have a crescent bitten out and wax open behind a sliding moon, the frame is
 # starlit, and the pointer sheds star dust.
 name           = "Eclipse"
 kitty          = "eclipse.conf"
 nvim           = "eclipse"
 claude         = "eclipse"
-wallpaper      = "~/dotfiles/wallpapers/eclipse.png"
-shader         = "eclipse"
+wallpaper      = "~/dotfiles/wallpapers/solar-slate.png"
+shader         = "solar-slate"
 accent         = "#E9C46A"
 highlight      = "#C8D3F5"
 foreground     = "#E6E9F5"
