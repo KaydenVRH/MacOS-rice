@@ -117,7 +117,11 @@ on-mode-changed = []
     # (like in i3)
      alt-s = 'exec-and-forget $HOME/.local/bin/kshell trigger script_launcher_toggle'
 
-     alt-d = 'exec-and-forget $HOME/.local/bin/kshell trigger app_launcher_toggle'
+     # The dashboard — the time, weather, today, music, repos and batteries.
+     alt-d = 'exec-and-forget $HOME/.local/bin/kshell trigger dashboard_toggle'
+
+     # The app launcher.
+     alt-r = 'exec-and-forget $HOME/.local/bin/kshell trigger app_launcher_toggle'
 
      alt-w = 'exec-and-forget $HOME/.local/bin/kshell trigger wallpaper_launcher_toggle'
 
@@ -146,9 +150,6 @@ on-mode-changed = []
 
      # Power — lock, sleep, display off, restart, shut down, log out.
      alt-x = 'exec-and-forget $HOME/.local/bin/kshell trigger power_menu_toggle'
-
-     # The dashboard — the time, weather, today, music, repos and batteries.
-     alt-g = 'exec-and-forget $HOME/.local/bin/kshell trigger dashboard_toggle'
 
      # The media centre (the island that grows out of the bar's now-playing) is
      # deliberately unbound: open it by clicking the now-playing widget.

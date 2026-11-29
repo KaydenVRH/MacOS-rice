@@ -824,7 +824,7 @@ history       = 200     # kept across restarts, in ~/Library/Caches/kshell
 [bluetooth]
 enabled = true
 
-# The dashboard (alt-g, or `kshell trigger dashboard_toggle`): the time, the
+# The dashboard (alt-d, or `kshell trigger dashboard_toggle`): the time, the
 # weather, today's calendar, what's playing, your git repositories and the
 # batteries of the Mac, AirPods and — via FlickLock — the iPhone and Watch.
 # r refreshes, space plays/pauses. Nothing polls while it is closed.
