@@ -123,6 +123,9 @@ on-mode-changed = []
      # The app launcher.
      alt-r = 'exec-and-forget $HOME/.local/bin/kshell trigger app_launcher_toggle'
 
+     # Claude Code: one conversation that keeps going.
+     alt-c = 'exec-and-forget $HOME/.local/bin/kshell trigger claude_toggle'
+
      alt-w = 'exec-and-forget $HOME/.local/bin/kshell trigger wallpaper_launcher_toggle'
 
      alt-t = 'exec-and-forget $HOME/.local/bin/kshell trigger theme_launcher_toggle'
