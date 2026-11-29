@@ -228,6 +228,10 @@ foreground     = "#E6E9F5"
 dim            = "#6A7193"
 mid            = "#FF9E5E"
 background     = "#070A18AA"
+# More see-through, and only lightly frosted, so the slates in the sky stay
+# legible behind the terminal — menus are pulled out of them.
+opacity        = 0.5
+blur           = 12
 
 [[theme_launcher.themes]]
 # Abyss: the deep sea, lit only by what lives there. Bioluminescent teal and
