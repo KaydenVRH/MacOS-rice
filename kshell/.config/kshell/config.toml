@@ -703,25 +703,6 @@ mid            = "#7DF0FF"
 background     = "#0D0716AA"
 
 [[theme_launcher.themes]]
-# Arcane Chroma: Arcane turned through the spectrum. The astrolabe's rings run
-# through the rainbow, and the pointer steers it: across the screen it turns
-# every colour, up and down it twists the wheel into a spiral. The shell's
-# sparks, menus and bar take the colour beneath the pointer; the frame is a
-# rainbow. Terminal, editor and Claude stay Arcane.
-name           = "Arcane Chroma"
-kitty          = "arcane.conf"
-nvim           = "arcane"
-claude         = "arcane"
-wallpaper      = "~/dotfiles/wallpapers/arcane-chroma.png"
-shader         = "arcane-chroma"
-accent         = "#B56CFF"
-highlight      = "#FF7AD9"
-foreground     = "#ECDFFF"
-dim            = "#7D6A9E"
-mid            = "#7DF0FF"
-background     = "#0D0716AA"
-
-[[theme_launcher.themes]]
 # Neon: a synthwave city at night. Hot magenta and electric cyan on purple-black,
 # sunset yellow. The wallpaper is a live lwp shader (striped sun, skyline, grid
 # floor, VHS tracking); the shell gets neon tubes and tape glitches.
