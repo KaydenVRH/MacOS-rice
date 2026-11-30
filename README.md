@@ -5,24 +5,45 @@ directories are arranged as GNU Stow packages where practical; the files in
 `scripts/`, `wallpapers/`, and `live-wallpapers/` are shared assets referenced
 by the configs.
 
+## Install
+
+On a fresh Mac:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/KaydenVRH/MacOS-rice/main/install.sh | bash
+```
+
+`install.sh` installs the Command Line Tools and Homebrew if they're missing,
+clones this repo to `~/dotfiles`, installs everything in the
+[`Brewfile`](Brewfile) (AeroSpace, kshell, lwp, borders, kitty, Ghostty, the
+fonts, neovim, tmux, yt-tui and the media tools), links the configs into place
+with Stow — files already there are moved to `~/.dotfiles-backup/<date>/`
+first — runs `kshell setup`, and puts on the Eclipse theme (`THEME=Neon` picks
+another). It is safe to run again.
+
+kshell, lwp and yt-tui come from [KaydenVRH/homebrew-tap](https://github.com/KaydenVRH/homebrew-tap)
+and can be installed on their own: `brew install kaydenvrh/tap/kshell`.
+
 ## Packages
 
 | Directory | Managed configuration |
 | --- | --- |
 | `aerospace/` | `~/.aerospace.toml` |
+| `claude/` | Claude Code themes, one per kshell theme |
+| `fastfetch/` | `~/.config/fastfetch/` |
 | `ghostty/` | Ghostty's Application Support config |
 | `herdr/` | `~/.config/herdr/config.toml` |
 | `kitty/` | `~/.config/kitty/` |
 | `kshell/` | `~/.config/kshell/config.toml` |
 | `nvim/` | `~/.config/nvim/` |
-| `sketchybar/` | `~/.config/sketchybar/` |
+| `sketchybar/` | `~/.config/sketchybar/` (the old bar, before kshell; not installed by default) |
 | `tmux/` | `~/.config/tmux/` |
 
 With GNU Stow installed, packages can be linked from this directory with:
 
 ```sh
 cd ~/dotfiles
-stow -t "$HOME" aerospace claude ghostty herdr kitty kshell nvim sketchybar tmux
+stow -t "$HOME" aerospace claude fastfetch ghostty herdr kitty kshell nvim tmux
 ```
 
 This repo assumes shared assets remain at `~/dotfiles`, as referenced by some
@@ -32,10 +53,10 @@ machine, since these settings are tailored to this macOS setup.
 ## kshell
 
 The personal kshell config is versioned at
-`kshell/.config/kshell/config.toml` and linked at `~/.config/kshell`. The kshell
-application source remains a separate project at
-`~/programs/projects/kshell`; this repo only owns its user configuration.
-Build/install the app from that project before using the kshell integrations.
+`kshell/.config/kshell/config.toml` and linked at `~/.config/kshell`. kshell
+itself is [its own project](https://github.com/KaydenVRH/kshell), installed
+from the tap; this repo only owns its configuration. `kshell doctor` checks
+everything it depends on.
 
 ## tmux
 

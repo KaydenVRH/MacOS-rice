@@ -11,7 +11,7 @@ DOTFILES="${DOTFILES:-$HOME/dotfiles}"
 KITTY_CONF_PATH="$DOTFILES/kitty/.config/kitty/kitty.conf"
 NVIM_INIT="$DOTFILES/nvim/.config/nvim/init.lua"
 SB_RC="$DOTFILES/sketchybar/.config/sketchybar/sketchybarrc"
-LWP="$(command -v lwp || echo /Users/kayden/programs/projects/lwp/lwp)"
+LWP="$(command -v lwp || echo lwp)"
 
 # ── Theme definitions ──────────────────────────────────────────────
 # Each function sets:
