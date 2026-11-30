@@ -29,6 +29,8 @@ brew "lazygit"
 # Media: what kshell's media centre and music use, and YouTube in the terminal
 brew "nowplaying-cli"
 brew "termusic"
+brew "grpcurl"        # kshell talks to termusic over its gRPC socket
+brew "jq"
 brew "mpv"
 brew "yt-dlp"
 brew "ffmpeg"
