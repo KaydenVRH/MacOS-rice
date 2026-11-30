@@ -36,6 +36,13 @@ if ! command -v brew >/dev/null 2>&1; then
   done
 fi
 if command -v brew >/dev/null 2>&1; then
+  # Homebrew belongs to the account that installed it; another account can't
+  # install into it.
+  if [[ ! -w "$(brew --prefix)/Cellar" ]]; then
+    echo "  Homebrew at $(brew --prefix) belongs to another account ($(stat -f %Su "$(brew --prefix)/Cellar"))."
+    echo "  Run this from that account, or give this one its own Homebrew."
+    exit 1
+  fi
   ok "$(brew --version | head -1)"
 else
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
