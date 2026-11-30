@@ -151,6 +151,8 @@ separator = "|"
 kitty_config = "~/dotfiles/kitty/.config/kitty/kitty.conf"
 nvim_init    = "~/dotfiles/nvim/.config/nvim/init.lua"
 shell_config = "~/.config/kshell/config.toml"
+# Recolours tmux from the theme's palette (theme-switch.sh calls it too).
+tmux_theme   = "~/dotfiles/scripts/tmux-theme.sh"
 # A theme's `claude = "<name>"` sets Claude Code's theme to the custom theme
 # ~/.claude/themes/<name>.json (from dotfiles/claude); themes without one put
 # it back to "auto". New Claude sessions pick it up, a running one with /theme.
