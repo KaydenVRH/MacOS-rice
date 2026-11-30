@@ -23,6 +23,8 @@ another). It is safe to run again.
 
 kshell, lwp and yt-tui come from [KaydenVRH/homebrew-tap](https://github.com/KaydenVRH/homebrew-tap)
 and can be installed on their own: `brew install kaydenvrh/tap/kshell`.
+[How it fits together](https://github.com/KaydenVRH/kshell/blob/main/docs/ecosystem.md)
+explains what each piece does and how they talk to each other.
 
 ## Packages
 
