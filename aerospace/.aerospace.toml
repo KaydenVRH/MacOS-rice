@@ -200,16 +200,17 @@ on-mode-changed = []
     alt-8 = 'exec-and-forget $HOME/.local/bin/kshell workspace 8'
     alt-9 = 'exec-and-forget $HOME/.local/bin/kshell workspace 9'
 
+    # Through kshell too: the window flies off and the rest re-tile smoothly.
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-    alt-shift-1 = 'move-node-to-workspace 1'
-    alt-shift-2 = 'move-node-to-workspace 2'
-    alt-shift-3 = 'move-node-to-workspace 3'
-    alt-shift-4 = 'move-node-to-workspace 4'
-    alt-shift-5 = 'move-node-to-workspace 5'
-    alt-shift-6 = 'move-node-to-workspace 6'
-    alt-shift-7 = 'move-node-to-workspace 7'
-    alt-shift-8 = 'move-node-to-workspace 8'
-    alt-shift-9 = 'move-node-to-workspace 9'
+    alt-shift-1 = 'exec-and-forget $HOME/.local/bin/kshell move 1'
+    alt-shift-2 = 'exec-and-forget $HOME/.local/bin/kshell move 2'
+    alt-shift-3 = 'exec-and-forget $HOME/.local/bin/kshell move 3'
+    alt-shift-4 = 'exec-and-forget $HOME/.local/bin/kshell move 4'
+    alt-shift-5 = 'exec-and-forget $HOME/.local/bin/kshell move 5'
+    alt-shift-6 = 'exec-and-forget $HOME/.local/bin/kshell move 6'
+    alt-shift-7 = 'exec-and-forget $HOME/.local/bin/kshell move 7'
+    alt-shift-8 = 'exec-and-forget $HOME/.local/bin/kshell move 8'
+    alt-shift-9 = 'exec-and-forget $HOME/.local/bin/kshell move 9'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-tab = 'exec-and-forget $HOME/.local/bin/kshell workspace back-and-forth'
