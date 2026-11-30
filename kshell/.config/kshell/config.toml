@@ -45,7 +45,7 @@ directory = "~/dotfiles/scripts"
 # Media centre (trigger with `kshell trigger media_center_toggle`, or click the
 # now-playing widget). Hangs off the bar, flush with it.
 [media]
-termusic = "~/programs/projects/kshell/scripts/termusic/termusic.sh"
+termusic = "scripts/termusic/termusic.sh"
 align    = "leading"            # leading | center | trailing
 
 # Wallpaper launcher (trigger with `kshell trigger wallpaper_launcher_toggle`)
@@ -81,7 +81,7 @@ label_color = "$foreground"
 
 [[bar.left]]
 type      = "script"
-command   = "~/programs/projects/kshell/scripts/widgets/now_playing.sh"
+command   = "scripts/widgets/now_playing.sh"
 action    = "kshell trigger media_center_toggle"   # click to open the media centre
 interval  = 3
 icon_hex  = "f001"               # music note
@@ -100,7 +100,7 @@ padding    = 6
 
 [[bar.right]]
 type     = "js"
-file     = "~/programs/projects/kshell/scripts/widgets/git_branch.js"
+file     = "scripts/widgets/git_branch.js"
 interval = 1
 
 [[bar.right]]
