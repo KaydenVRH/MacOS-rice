@@ -423,3 +423,5 @@ enabled = true
 [dashboard]
 location = ""                          # empty: found by your network address
 repos    = ["~/programs", "~/dotfiles"] # searched two levels down for git repos
+# FlickLock's Mac server: the iPhone's and Watch's batteries.
+devices_url = "http://127.0.0.1:8765/devices"
