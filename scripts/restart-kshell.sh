@@ -47,7 +47,19 @@ if [ "$acquired" -ne 1 ]; then
 fi
 trap 'rmdir "$LOCK" 2>/dev/null' EXIT INT TERM
 
+# ── who runs it ──────────────────────────────────────────────────────────────
+# With a launch agent (this setup's own, or Homebrew's `brew services`), the
+# restart goes through launchd. Starting it with nohup beside an agent left a
+# shell launchd didn't know about; the agent's next start then found it
+# "already running" and quietly gave up.
+agent=""
+for label in dev.kayden.kshell homebrew.mxcl.kshell; do
+    if [ -f "$HOME/Library/LaunchAgents/$label.plist" ]; then agent="$label"; break; fi
+done
+domain="gui/$(id -u)"
+
 # ── stop ─────────────────────────────────────────────────────────────────────
+[ -n "$agent" ] && launchctl bootout "$domain/$agent" 2>/dev/null
 # `pgrep -x kshell` matches the executable name, not the command line, so this
 # script (or anything else whose path contains "kshell") is never a target.
 pids=$(pgrep -x kshell || true)
@@ -71,10 +83,19 @@ fi
 rm -f "$SOCKET"
 
 # ── start ────────────────────────────────────────────────────────────────────
-# No controlling terminal, no inherited stdio: nothing here dies with this
-# script, this terminal, or the launcher.
-nohup "$KSHELL" >"$LOG" 2>&1 </dev/null &
-disown 2>/dev/null || true
+if [ -n "$agent" ]; then
+    # bootout returns before the old job is gone; a bootstrap too soon fails
+    # with "Input/output error", so keep trying for a few seconds.
+    for _ in $(seq 1 20); do
+        launchctl bootstrap "$domain" "$HOME/Library/LaunchAgents/$agent.plist" 2>/dev/null && break
+        sleep 0.25
+    done
+else
+    # No controlling terminal, no inherited stdio: nothing here dies with this
+    # script, this terminal, or the launcher.
+    nohup "$KSHELL" >"$LOG" 2>&1 </dev/null &
+    disown 2>/dev/null || true
+fi
 
 # ── check it actually came up ────────────────────────────────────────────────
 for _ in $(seq 1 80); do
