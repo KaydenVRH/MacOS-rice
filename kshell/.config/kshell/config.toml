@@ -12,6 +12,7 @@ edge            = "top"          # top | bottom
 margin_x        = 0
 margin_y        = 0
 corner_radius   = 0
+shape           = "panel"      # bar | panel: cut the bar as one of the theme's panels
 padding_x       = 12
 background      = "$background"    # from [theme] below
 blur            = true           # frosted-glass via NSVisualEffectView
@@ -30,13 +31,13 @@ icon_font_size  = 19
 # "$foreground", "$dim", "$mid", "$background" — resolved from [theme] below,
 # so the theme switcher only has to rewrite that section.
 [theme]
-name = "Neon"
-accent = "#FF2E97"
-highlight = "#00F0FF"
-foreground = "#F5E6FF"
-dim = "#7A5C99"
-mid = "#FFD23F"
-background = "#0B0418AA"
+name = "Arcane"
+accent = "#B56CFF"
+highlight = "#FF7AD9"
+foreground = "#ECDFFF"
+dim = "#7D6A9E"
+mid = "#7DF0FF"
+background = "#0D0716AA"
 
 # Script launcher (trigger with `kshell trigger script_launcher_toggle`)
 [script_launcher]
@@ -352,7 +353,8 @@ background     = "#070910AA"
 
 [border]
 # Toggle at runtime with `kshell trigger border_toggle`.
-enabled   = true
+# Off: the focus border ([window_border]) takes its place.
+enabled   = false
 # The frame fills from the screen's edge inward; inset + thickness is how thick
 # it ends up, and radius rounds its inner opening. The bar sits inside that
 # opening (its margins are raised to match), and the frame, bar and media centre
@@ -389,8 +391,7 @@ opacity = 0.8
 mirror  = 0.35          # reflection under the baseline; 0 turns it off
 fade    = 0.5           # seconds to fade in and out
 display = "all"         # all | main
-placement = "bar"      # screen (strip along the bottom) | bar (behind the bar's widgets)
-bar_opacity = 0.2       # how strong the bars are inside the bar
+placement = "wallpaper"   # screen (a strip along the bottom) | wallpaper (lwp draws it: Eclipse, a ring round the sun)
 
 # Notifications. kshell keeps its own notification centre: a sidebar on the right
 # edge (j/k to walk, enter to open, x dismiss, C clear) and a card that slides out
@@ -425,3 +426,32 @@ location = ""                          # empty: found by your network address
 repos    = ["~/programs", "~/dotfiles"] # searched two levels down for git repos
 # FlickLock's Mac server: the iPhone's and Watch's batteries.
 devices_url = "http://127.0.0.1:8765/devices"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# A border round the focused window, in the theme's look; it follows focus.
+# Replaces JankyBorders (kshell stops it while this is on).
+[window_border]
+enabled = true
+gap     = 4      # how far outside the window the line runs
+radius  = 12     # the window's corner radius
+width   = 1.5
+glow    = 1.2    # 0…2
