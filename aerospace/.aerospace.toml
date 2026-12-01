@@ -120,6 +120,9 @@ on-mode-changed = []
      # The dashboard — the time, weather, today, music, repos and batteries.
      alt-d = 'exec-and-forget $HOME/.local/bin/kshell trigger dashboard_toggle'
 
+     # Fleet — the Techlab laptops.
+     alt-f = 'exec-and-forget $HOME/.local/bin/kshell trigger fleet_toggle'
+
      # The app launcher.
      alt-r = 'exec-and-forget $HOME/.local/bin/kshell trigger app_launcher_toggle'
 
