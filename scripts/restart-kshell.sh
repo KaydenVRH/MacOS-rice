@@ -17,7 +17,7 @@ LOG="$HOME/Library/Logs/kshell/kshell.log"
 SOCKET="$HOME/Library/Application Support/kshell/kshell.sock"
 
 if [ ! -x "$KSHELL" ]; then
-    echo "restart-kshell: $KSHELL is not executable — build it first (swift build -c release)" >&2
+    echo "restart-kshell: $KSHELL is not executable — build it first (scripts/build.sh in the kshell repo)" >&2
     exit 1
 fi
 
@@ -81,6 +81,14 @@ fi
 # A shell that was killed never runs its own cleanup, and a stale socket would
 # swallow every trigger aimed at the new one.
 rm -f "$SOCKET"
+
+# A bare `swift build` since the last start leaves the binary ad hoc signed:
+# macOS then treats it as a new app, asks for every permission again although
+# System Settings still shows them on, and workspace switches stop animating.
+# kshell's sign.sh fixes that; it must run while no kshell is.
+# The binary is <repo>/.build/<triple>/release/kshell.
+SIGN="$(dirname "$(readlink -f "$KSHELL")")/../../../scripts/sign.sh"
+[ -x "$SIGN" ] && "$SIGN" "$KSHELL"
 
 # ── start ────────────────────────────────────────────────────────────────────
 if [ -n "$agent" ]; then
