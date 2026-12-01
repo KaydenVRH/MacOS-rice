@@ -195,6 +195,9 @@ foreground     = "#ECDFFF"
 dim            = "#7D6A9E"
 mid            = "#7DF0FF"
 background     = "#0D0716AA"
+# kitty matched to the panels' glass (see arcane.conf)
+opacity        = 0.76
+blur           = 64
 
 # Arcane's colour variants: picked from a small menu on Arcane's card (⏎ on
 # the card), not cards of their own. Same spellwork, recoloured; built by
@@ -215,6 +218,9 @@ foreground     = "#FFE3E8"
 dim            = "#9E6A78"
 mid            = "#B98CFF"
 background     = "#16060BAA"
+# kitty matched to the panels' glass (see arcane.conf)
+opacity        = 0.76
+blur           = 64
 
 [[theme_launcher.themes]]
 # Verdant: fey jade on a forest night, gold highlights, rose sparks.
@@ -232,6 +238,9 @@ foreground     = "#DDFBEE"
 dim            = "#5F8A78"
 mid            = "#FF9FCF"
 background     = "#05120DAA"
+# kitty matched to the panels' glass (see arcane.conf)
+opacity        = 0.76
+blur           = 64
 
 [[theme_launcher.themes]]
 # Neon: a synthwave city at night. Hot magenta and electric cyan on purple-black,
