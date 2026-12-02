@@ -29,6 +29,7 @@ case "$NAME" in
   "Forge")            accent=$ORANGE ;;  # molten orange
   "Frost")            accent=$BLUE ;;    # glacier blue
   "Phosphor")         accent=$GREEN ;;   # P1 phosphor
+  "Phosphor Ultraviolet") accent=$PINK ;; # hot-pink phosphor
   "Sakura")           accent=$PINK ;;    # petal pink
   "Tempest")          accent=$BLUE ;;    # storm blue
   *)                  accent="" ;;
