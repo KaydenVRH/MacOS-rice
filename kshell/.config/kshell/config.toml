@@ -424,23 +424,24 @@ mid            = "#A98BFF"
 background     = "#140A12AA"
 
 [[theme_launcher.themes]]
-# Tempest: a thunderstorm over a black sea. Storm blue, the white-violet of
-# a flash, bolt yellow. The wallpaper is a live storm (lwp's `tempest`
+# Tempest: a thunderstorm over a black sea. Electric blue, the white-violet of
+# a flash, plasma violet, bolt yellow. The wallpaper is a live storm (lwp's `tempest`
 # shader: clouds lit from inside, forking lightning, rain in sheets, a heaving
 # sea and a lighthouse); panels are struck in by lightning and discharge back
-# up, current crawls round the frame, and the pointer crackles.
+# up, every panel border is live twitching current, the frame and bar surge,
+# and the pointer crackles.
 name           = "Tempest"
 kitty          = "tempest.conf"
 nvim           = "tempest"
 claude         = "tempest"
 wallpaper      = "~/dotfiles/wallpapers/tempest.png"
 shader         = "tempest"
-accent         = "#8FA3FF"
-highlight      = "#E6EBFF"
-foreground     = "#E1E8F5"
-dim            = "#56617A"
+accent         = "#5CA8FF"
+highlight      = "#EEF2FF"
+foreground     = "#E4ECFF"
+dim            = "#5A6A9E"
 mid            = "#FFE45C"
-background     = "#070910AA"
+background     = "#050816AA"
 
 [border]
 # Toggle at runtime with `kshell trigger border_toggle`.
