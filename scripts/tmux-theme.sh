@@ -103,6 +103,11 @@ set -g popup-style "bg=#${STATUS_BG},fg=#${FG}"
 set -g popup-border-style "fg=#${AC}"
 EOF
 
+# Not tmux, but this script is what every theme switch runs: macOS's accent
+# and highlight follow the theme too. In the background, so the switch doesn't
+# wait on it.
+"$(dirname "$0")/macos-accent.sh" "$NAME" "$ACCENT" >/dev/null 2>&1 &
+
 # Reload a running server in place; no server is not an error.
 if command -v tmux >/dev/null 2>&1 && tmux list-sessions >/dev/null 2>&1; then
   tmux source-file "$CONF" 2>/dev/null || true
