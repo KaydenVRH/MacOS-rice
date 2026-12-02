@@ -197,7 +197,7 @@ mid            = "#7DF0FF"
 background     = "#0D0716AA"
 # kitty matched to the panels' glass (see arcane.conf)
 opacity        = 0.76
-blur           = 64
+blur           = 0              # off: re-blurring over a live wallpaper costs battery
 
 # Arcane's colour variants: picked from a small menu on Arcane's card (⏎ on
 # the card), not cards of their own. Same spellwork, recoloured; built by
@@ -220,7 +220,7 @@ mid            = "#B98CFF"
 background     = "#16060BAA"
 # kitty matched to the panels' glass (see arcane.conf)
 opacity        = 0.76
-blur           = 64
+blur           = 0
 
 [[theme_launcher.themes]]
 # Verdant: fey jade on a forest night, gold highlights, rose sparks.
@@ -240,7 +240,7 @@ mid            = "#FF9FCF"
 background     = "#05120DAA"
 # kitty matched to the panels' glass (see arcane.conf)
 opacity        = 0.76
-blur           = 64
+blur           = 0
 
 [[theme_launcher.themes]]
 # Moonsteel: steel-blue spellglow on a graphite night, sand highlights, sage
@@ -262,7 +262,7 @@ mid            = "#9CCF9F"
 background     = "#0A0D12AA"
 # kitty matched to the panels' glass (see arcane.conf)
 opacity        = 0.76
-blur           = 64
+blur           = 0
 
 [[theme_launcher.themes]]
 # Neon: a synthwave city at night. Hot magenta and electric cyan on purple-black,
