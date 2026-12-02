@@ -133,6 +133,9 @@ on-mode-changed = []
 
      alt-t = 'exec-and-forget $HOME/.local/bin/kshell trigger theme_launcher_toggle'
 
+     # Flip to Arcane Moonsteel (no pink or purple, macOS accent blue) and back.
+     alt-shift-t = 'exec-and-forget $HOME/dotfiles/scripts/arcane-quiet.sh'
+
      alt-a = 'exec-and-forget $HOME/.local/bin/kshell trigger music_launcher_toggle'
 
      # Media transport. The media keys work too — kshell registers itself as the

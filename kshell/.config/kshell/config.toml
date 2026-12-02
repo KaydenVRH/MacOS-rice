@@ -243,6 +243,28 @@ opacity        = 0.76
 blur           = 64
 
 [[theme_launcher.themes]]
+# Moonsteel: steel-blue spellglow on a graphite night, sand highlights, sage
+# sparks. The quiet one: nothing pink or purple, errors included. alt-shift-t
+# (scripts/arcane-quiet.sh) flips between it and Arcane, macOS accent and all.
+name           = "Arcane Moonsteel"
+variant_of     = "Arcane"
+variant        = "Moonsteel"
+kitty          = "arcane-moonsteel.conf"
+nvim           = "arcane-moonsteel"
+claude         = "arcane-moonsteel"
+wallpaper      = "~/dotfiles/wallpapers/arcane-moonsteel.png"
+shader         = "arcane-moonsteel"
+accent         = "#6F9FD8"
+highlight      = "#D9B98C"
+foreground     = "#E1E7EE"
+dim            = "#66748A"
+mid            = "#9CCF9F"
+background     = "#0A0D12AA"
+# kitty matched to the panels' glass (see arcane.conf)
+opacity        = 0.76
+blur           = 64
+
+[[theme_launcher.themes]]
 # Neon: a synthwave city at night. Hot magenta and electric cyan on purple-black,
 # sunset yellow. The wallpaper is a live lwp shader (striped sun, skyline, grid
 # floor, VHS tracking); the shell gets neon tubes and tape glitches.
