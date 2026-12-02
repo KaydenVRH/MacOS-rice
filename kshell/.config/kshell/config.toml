@@ -201,7 +201,7 @@ blur           = 64
 
 # Arcane's colour variants: picked from a small menu on Arcane's card (⏎ on
 # the card), not cards of their own. Same spellwork, recoloured; built by
-# kshell's scripts/arcane-variants.py and lwp's arcane-* shaders.
+# kshell's scripts/theme-variants.py and lwp's arcane-* shaders.
 [[theme_launcher.themes]]
 # Bloodmoon: crimson spellfire on a wine-dark night, amber highlights, lilac sparks.
 name           = "Arcane Bloodmoon"
@@ -367,9 +367,11 @@ background     = "#050B14AA"
 # black tube, a warning lamp's amber. The wallpaper is a live machine room
 # (lwp's `phosphor` shader: a curved, scanlined tube showing a vector
 # landscape, an oscilloscope, a radar sweep and streaming hex); panels print
-# a raster line at a time and clear back to a cursor, the frame streams hex
+# a raster line at a time through a bad signal (tears, dropouts, corrupt
+# lines) and lose it again to clear back to a cursor, the frame streams hex
 # dumps, and the pointer leaves glyphs.
 name           = "Phosphor"
+variant        = "P1 Green"       # its name in the variant menu
 kitty          = "phosphor.conf"
 nvim           = "phosphor"
 claude         = "phosphor"
@@ -381,6 +383,26 @@ foreground     = "#B4F5C6"
 dim            = "#2E6B44"
 mid            = "#FFB000"
 background     = "#010A04AA"
+
+# Phosphor's colour variant, from the menu on its card (built by kshell's
+# scripts/theme-variants.py and lwp's phosphor-ultraviolet shader).
+[[theme_launcher.themes]]
+# Ultraviolet: a hot-pink phosphor and its blush of afterglow on a
+# violet-black tube, an ultraviolet lamp.
+name           = "Phosphor Ultraviolet"
+variant_of     = "Phosphor"
+variant        = "Ultraviolet"
+kitty          = "phosphor-ultraviolet.conf"
+nvim           = "phosphor-ultraviolet"
+claude         = "phosphor-ultraviolet"
+wallpaper      = "~/dotfiles/wallpapers/phosphor-ultraviolet.png"
+shader         = "phosphor-ultraviolet"
+accent         = "#FF4FD8"
+highlight      = "#FFD0F4"
+foreground     = "#F5C6EC"
+dim            = "#6B2E63"
+mid            = "#A070FF"
+background     = "#0A0209AA"
 
 [[theme_launcher.themes]]
 # Sakura: a garden at dusk in blossom season. Petal pink and lantern gold on
