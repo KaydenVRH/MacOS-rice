@@ -98,6 +98,9 @@ for package in "${PACKAGES[@]}"; do
   ok "$package"
 done
 [[ -d "$backup" ]] && echo "  Replaced files are in $backup"
+# Qt's ShaderEffect only takes compiled shaders.
+"$DOTFILES/quickshell/.config/quickshell/shaders/build.sh" >/dev/null
+ok "live wallpaper shaders"
 
 say "Theme"
 "$DOTFILES/scripts/linux-theme.sh" "${THEME:-Eclipse}"
