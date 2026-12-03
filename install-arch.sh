@@ -10,11 +10,11 @@
 set -euo pipefail
 
 DOTFILES="$HOME/dotfiles"
-# The packages both systems share, and hypr (Linux's AeroSpace). kshell's
-# config comes too:
-# its [[theme_launcher.themes]] are the theme list here as well, and its
-# [theme] section is the active theme that yt-tui follows.
-PACKAGES=(claude fastfetch hypr kitty kshell nvim tmux)
+# The packages both systems share, plus hypr and quickshell (Linux's AeroSpace
+# and kshell). kshell's config comes too: its [[theme_launcher.themes]] are the
+# theme list here as well, and its [theme] section is the active theme that
+# yt-tui and the bar follow.
+PACKAGES=(claude fastfetch hypr kitty kshell nvim quickshell tmux)
 
 say() { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$1"; }
 ok() { printf '  \033[36m✓\033[0m %s\n' "$1"; }
@@ -95,5 +95,6 @@ cat <<EOF
   • Start Hyprland from the TTY: start-hyprland
   • alt-enter a terminal, alt-r apps, alt-t themes, alt-1…9 workspaces,
     alt-shift-q closes a window, alt-shift-x leaves Hyprland.
-  • Not here yet: the Quickshell shell (bar, menus) and live wallpapers.
+  • Not here yet: the rest of the Quickshell shell (menus, notifications)
+    and live wallpapers.
 EOF

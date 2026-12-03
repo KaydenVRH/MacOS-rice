@@ -29,6 +29,7 @@ grim
 slurp
 bluez
 bluez-utils
+upower                  # the bar's battery
 
 # Terminals and fonts
 kitty
