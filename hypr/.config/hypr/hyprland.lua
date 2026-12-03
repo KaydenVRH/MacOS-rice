@@ -38,9 +38,10 @@ hl.monitor({
 ---- AUTOSTART ----
 -------------------
 
--- Stand-ins until the Quickshell shell takes over the bar, menus and
--- notifications.
+-- qs is the Quickshell shell (the bar, so far); mako stands in for its
+-- notifications until it has them.
 hl.on("hyprland.start", function()
+    hl.exec_cmd("qs")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("mako")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
@@ -61,11 +62,12 @@ hl.env("PATH", os.getenv("PATH") .. ":" .. home .. "/.cargo/bin:" .. home .. "/.
 ---- LOOK AND FEEL ----
 -----------------------
 
--- AeroSpace's gaps: 10 between windows (5 a side) and round the edge, 15 on top.
+-- AeroSpace's gaps: 10 between windows (5 a side) and round the edge. The bar
+-- reserves its own space, so the top needs no more.
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = { top = 15, right = 10, bottom = 10, left = 10 },
+        gaps_out = 10,
 
         border_size = 2,
         col = {
@@ -258,6 +260,15 @@ hl.window_rule({
         pin        = false,
     },
     no_focus = true,
+})
+
+-- The bar (quickshell/Bar.qml) frosted like kshell's; its see-through
+-- background lets the blur show.
+hl.layer_rule({
+    name         = "bar-blur",
+    match        = { namespace = "^kshell-bar$" },
+    blur         = true,
+    ignore_alpha = 0.1,
 })
 
 -- alt-t's picker: a small floating kitty in the middle.
