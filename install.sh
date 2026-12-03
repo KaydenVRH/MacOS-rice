@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install this macOS setup from nothing:
+# Install this setup from nothing (macOS; on Arch it runs install-arch.sh):
 #
 #   curl -fsSL https://raw.githubusercontent.com/KaydenVRH/MacOS-rice/main/install.sh | bash
 #
@@ -18,7 +18,14 @@ THEME="${THEME:-Eclipse}"
 say() { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$1"; }
 ok() { printf '  \033[36m✓\033[0m %s\n' "$1"; }
 
-[[ "$(uname)" == "Darwin" ]] || { echo "This setup is for macOS." >&2; exit 1; }
+if [[ "$(uname)" == "Linux" ]]; then
+  # Arch has its own installer in the repo: fetch the repo, then hand over.
+  command -v pacman >/dev/null 2>&1 || { echo "On Linux this setup is for Arch." >&2; exit 1; }
+  command -v git >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm git
+  [[ -d "$DOTFILES/.git" ]] || git clone --depth 1 "$REPO" "$DOTFILES"
+  exec bash "$DOTFILES/install-arch.sh"
+fi
+[[ "$(uname)" == "Darwin" ]] || { echo "This setup is for macOS or Arch Linux." >&2; exit 1; }
 
 say "Command Line Tools"
 if xcode-select -p >/dev/null 2>&1; then

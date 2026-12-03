@@ -26,6 +26,22 @@ and can be installed on their own: `brew install kaydenvrh/tap/kshell`.
 [How it fits together](https://github.com/KaydenVRH/kshell/blob/main/docs/ecosystem.md)
 explains what each piece does and how they talk to each other.
 
+## Arch Linux (in progress)
+
+The same one-liner works on Arch: `install.sh` sees Linux, clones the repo and
+hands over to [`install-arch.sh`](install-arch.sh), which installs
+[`arch-packages.txt`](arch-packages.txt) (paru for the AUR), the NVIDIA and
+ASUS laptop tools when it finds that hardware, builds yt-tui, and stows the
+packages both systems share: `claude fastfetch kitty kshell nvim tmux`. kshell
+doesn't run there; its config comes along because its theme list and active
+`[theme]` are what the Linux side reads too.
+
+Settings that differ live in per-OS files next to the shared one — kitty
+includes `${KITTY_OS}.conf` (`macos.conf` or `linux.conf`) last.
+
+Still to come: the Hyprland config, the Linux theme switcher, and a Quickshell
+shell in place of kshell.
+
 ## Packages
 
 | Directory | Managed configuration |

@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Install this setup on Arch Linux — install.sh hands over to this on Linux:
+#
+#   curl -fsSL https://raw.githubusercontent.com/KaydenVRH/MacOS-rice/main/install.sh | bash
+#
+# The packages in arch-packages.txt (paru for the AUR ones), the drivers this
+# laptop needs, yt-tui built from source, then the configs linked into place
+# with Stow (anything already there is moved to ~/.dotfiles-backup first).
+# Safe to run again: each step skips what is already done.
+set -euo pipefail
+
+DOTFILES="$HOME/dotfiles"
+# The packages that work the same on both systems. kshell's config comes too:
+# its [[theme_launcher.themes]] are the theme list here as well, and its
+# [theme] section is the active theme that yt-tui follows.
+PACKAGES=(claude fastfetch kitty kshell nvim tmux)
+
+say() { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$1"; }
+ok() { printf '  \033[36m✓\033[0m %s\n' "$1"; }
+warn() { printf '  \033[33m!\033[0m %s\n' "$1"; }
+
+[[ $EUID -ne 0 ]] || { echo "Run this as your own user; it asks for sudo when it needs it." >&2; exit 1; }
+
+list() { sed 's/#.*//; s/[[:space:]]*$//' "$DOTFILES/arch-packages.txt" | grep -v '^$' || true; }
+
+say "Packages"
+mapfile -t official < <(list | grep -v '^aur:')
+sudo pacman -Syu --needed --noconfirm "${official[@]}"
+ok "${#official[@]} from the Arch repos"
+
+say "AUR"
+if ! command -v paru >/dev/null 2>&1; then
+  sudo pacman -S --needed --noconfirm base-devel
+  build=$(mktemp -d)
+  git clone --depth 1 https://aur.archlinux.org/paru-bin.git "$build/paru-bin"
+  (cd "$build/paru-bin" && makepkg -si --noconfirm)
+  rm -rf "$build"
+fi
+mapfile -t aur < <(list | sed -n 's/^aur://p')
+paru -S --needed --noconfirm "${aur[@]}"
+ok "${#aur[@]} from the AUR"
+
+say "Laptop"
+# NVIDIA's open modules cover Turing and newer (the A15's RTX 2050 is Ampere).
+# The desktop runs on the AMD iGPU; the NVIDIA card is for prime-run.
+if lspci 2>/dev/null | grep -qi 'nvidia'; then
+  if pacman -Q linux >/dev/null 2>&1; then nvidia=nvidia-open; else nvidia="nvidia-open-dkms linux-headers"; fi
+  # shellcheck disable=SC2086 # two packages in one word on purpose
+  sudo pacman -S --needed --noconfirm $nvidia nvidia-utils nvidia-prime
+  ok "NVIDIA driver, prime-run"
+fi
+# asusctl: fan profiles, charge limit, keyboard light; supergfxctl: GPU modes.
+if grep -qi 'asus' /sys/class/dmi/id/sys_vendor 2>/dev/null; then
+  paru -S --needed --noconfirm asusctl supergfxctl
+  sudo systemctl enable --now supergfxd.service
+  ok "asusctl, supergfxctl"
+fi
+sudo systemctl enable --now bluetooth.service
+ok "Bluetooth"
+
+say "yt-tui"
+if command -v yt-tui >/dev/null 2>&1; then
+  ok "installed"
+elif cargo install --locked --git https://github.com/KaydenVRH/yt-tui 2>/dev/null; then
+  ok "built into ~/.cargo/bin"
+else
+  # The repo is private until release: clone it with your GitHub login, then
+  # `cargo install --locked --path <clone>`.
+  warn "couldn't build it from GitHub (private repo?); skipped"
+fi
+
+say "Configs"
+backup="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+for package in "${PACKAGES[@]}"; do
+  # Files Stow would refuse to replace: move them out of the way first.
+  conflicts=$(stow -d "$DOTFILES" -t "$HOME" -n "$package" 2>&1 \
+    | sed -n 's/.*existing target \(is not owned by stow\|is neither a link nor a directory\): //p; s/.*over existing target \(.*\) since.*/\1/p')
+  while IFS= read -r target; do
+    [[ -z "$target" ]] && continue
+    mkdir -p "$backup/$(dirname "$target")"
+    mv "$HOME/$target" "$backup/$target"
+  done <<<"$conflicts"
+  stow -d "$DOTFILES" -t "$HOME" --restow "$package"
+  ok "$package"
+done
+[[ -d "$backup" ]] && echo "  Replaced files are in $backup"
+
+say "Done"
+cat <<EOF
+  • Not here yet: the Hyprland config, the theme switcher and the Quickshell
+    shell. Until then Hyprland starts with its own example config.
+  • Start Hyprland from the TTY: start-hyprland (plain Hyprland on old versions)
+EOF
