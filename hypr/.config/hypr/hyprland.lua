@@ -52,6 +52,8 @@ end)
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
+-- Arch ships no cursor theme; without one the pointer is invisible.
+hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 -- yt-tui lives in ~/.cargo/bin; the Mac's configs call scripts in ~/.local/bin.

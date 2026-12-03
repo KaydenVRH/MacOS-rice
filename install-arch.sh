@@ -14,7 +14,7 @@ DOTFILES="$HOME/dotfiles"
 # and kshell). kshell's config comes too: its [[theme_launcher.themes]] are the
 # theme list here as well, and its [theme] section is the active theme that
 # yt-tui and the bar follow.
-PACKAGES=(claude fastfetch hypr kitty kshell nvim quickshell tmux)
+PACKAGES=(claude fastfetch fontconfig hypr kitty kshell nvim quickshell tmux)
 
 say() { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$1"; }
 ok() { printf '  \033[36m✓\033[0m %s\n' "$1"; }
