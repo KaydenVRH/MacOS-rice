@@ -10,10 +10,11 @@
 set -euo pipefail
 
 DOTFILES="$HOME/dotfiles"
-# The packages that work the same on both systems. kshell's config comes too:
+# The packages both systems share, and hypr (Linux's AeroSpace). kshell's
+# config comes too:
 # its [[theme_launcher.themes]] are the theme list here as well, and its
 # [theme] section is the active theme that yt-tui follows.
-PACKAGES=(claude fastfetch kitty kshell nvim tmux)
+PACKAGES=(claude fastfetch hypr kitty kshell nvim tmux)
 
 say() { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$1"; }
 ok() { printf '  \033[36m✓\033[0m %s\n' "$1"; }
@@ -86,9 +87,13 @@ for package in "${PACKAGES[@]}"; do
 done
 [[ -d "$backup" ]] && echo "  Replaced files are in $backup"
 
+say "Theme"
+"$DOTFILES/scripts/linux-theme.sh" "${THEME:-Eclipse}"
+
 say "Done"
 cat <<EOF
-  • Not here yet: the Hyprland config, the theme switcher and the Quickshell
-    shell. Until then Hyprland starts with its own example config.
-  • Start Hyprland from the TTY: start-hyprland (plain Hyprland on old versions)
+  • Start Hyprland from the TTY: start-hyprland
+  • alt-enter a terminal, alt-r apps, alt-t themes, alt-1…9 workspaces,
+    alt-shift-q closes a window, alt-shift-x leaves Hyprland.
+  • Not here yet: the Quickshell shell (bar, menus) and live wallpapers.
 EOF
