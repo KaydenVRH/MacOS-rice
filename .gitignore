@@ -6,3 +6,5 @@ tmux/.config/tmux/theme.conf
 # Written by scripts/linux-theme.sh from the active theme.
 hypr/.config/hypr/theme.lua
 hypr/.config/hypr/hyprpaper.conf
+# Compiled from the .frag beside them by quickshell/.config/quickshell/shaders/build.sh.
+*.qsb

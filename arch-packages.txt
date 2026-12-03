@@ -11,6 +11,7 @@ hyprpolkitagent
 hyprpaper
 aur:mpvpaper            # video wallpapers (lwp's videos)
 quickshell              # the shell that stands in for kshell
+qt6-shadertools         # qsb, which compiles the live wallpapers' shaders
 qt6-wayland
 qt5-wayland
 
