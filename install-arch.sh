@@ -48,6 +48,18 @@ if lspci 2>/dev/null | grep -qi 'nvidia'; then
   if pacman -Q linux >/dev/null 2>&1; then nvidia=nvidia-open; else nvidia="nvidia-open-dkms linux-headers"; fi
   # shellcheck disable=SC2086 # two packages in one word on purpose
   sudo pacman -S --needed --noconfirm $nvidia nvidia-utils nvidia-prime
+  # The kms hook puts nouveau in the initramfs, where it takes the card before
+  # nvidia can ("already bound to nouveau"). Drop it, and load amdgpu early by
+  # name instead so the screen still comes up at once.
+  if grep -q '^HOOKS=.* kms' /etc/mkinitcpio.conf; then
+    sudo sed -i -E '/^HOOKS=/ s/ kms//' /etc/mkinitcpio.conf
+    if lspci 2>/dev/null | grep -Ei 'vga|display' | grep -qi 'amd'; then
+      grep -q '^MODULES=.*amdgpu' /etc/mkinitcpio.conf \
+        || sudo sed -i -E 's/^MODULES=\((.+)\)/MODULES=(\1 amdgpu)/; s/^MODULES=\(\)/MODULES=(amdgpu)/' /etc/mkinitcpio.conf
+    fi
+    sudo mkinitcpio -P
+    warn "restart once so nvidia, not nouveau, takes the card"
+  fi
   ok "NVIDIA driver, prime-run"
 fi
 # asusctl: fan profiles, charge limit, keyboard light; supergfxctl (AUR): GPU modes.
