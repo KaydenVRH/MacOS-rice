@@ -49,9 +49,10 @@ if lspci 2>/dev/null | grep -qi 'nvidia'; then
   sudo pacman -S --needed --noconfirm $nvidia nvidia-utils nvidia-prime
   ok "NVIDIA driver, prime-run"
 fi
-# asusctl: fan profiles, charge limit, keyboard light; supergfxctl: GPU modes.
+# asusctl: fan profiles, charge limit, keyboard light; supergfxctl (AUR): GPU modes.
 if grep -qi 'asus' /sys/class/dmi/id/sys_vendor 2>/dev/null; then
-  paru -S --needed --noconfirm asusctl supergfxctl
+  sudo pacman -S --needed --noconfirm asusctl
+  paru -S --needed --noconfirm supergfxctl
   sudo systemctl enable --now supergfxd.service
   ok "asusctl, supergfxctl"
 fi

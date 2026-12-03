@@ -2,7 +2,7 @@
 # install-arch.sh installs whatever is missing. A line starting with `aur:`
 # comes from the AUR (through paru); everything else is from the official repos.
 #
-# Not yet tried on the laptop: names are checked once Arch is on it.
+# Names checked on the laptop (Arch, 2026-12-03).
 
 # The desktop: compositor, its portal and polkit agent, wallpapers, the shell
 hyprland
@@ -10,7 +10,7 @@ xdg-desktop-portal-hyprland
 hyprpolkitagent
 hyprpaper
 aur:mpvpaper            # video wallpapers (lwp's videos)
-aur:quickshell          # the shell that stands in for kshell
+quickshell              # the shell that stands in for kshell
 qt6-wayland
 qt5-wayland
 
