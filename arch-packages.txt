@@ -31,12 +31,13 @@ bluez
 bluez-utils
 upower                  # the bar's battery
 
-# Terminals and fonts
+# Terminals, fonts, a cursor (Arch has none: the pointer is invisible without)
 kitty
 ttf-jetbrains-mono-nerd
 ttf-hack-nerd
 noto-fonts
 noto-fonts-emoji
+adwaita-cursors
 
 # The terminal side
 neovim
