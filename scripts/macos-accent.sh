@@ -24,6 +24,7 @@ case "$NAME" in
   "Arcane Verdant")   accent=$GREEN ;;   # fey jade
   "Arcane Moonsteel") accent=$BLUE ;;    # steel blue
   "Neon")             accent=$PINK ;;    # hot magenta
+  "Neon Violet")      accent=$PURPLE ;;  # electric violet
   "Eclipse")          accent=$YELLOW ;;  # the sun's gold
   "Abyss")            accent=$BLUE ;;    # bioluminescent teal, closer to blue than green
   "Forge")            accent=$ORANGE ;;  # molten orange
