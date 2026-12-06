@@ -151,6 +151,9 @@ on-mode-changed = []
      # The browser (kbrowse), dropping in under the bar.
      alt-o = 'exec-and-forget $HOME/.local/bin/kshell trigger browser_toggle'
 
+     # recall, the second memory: capture a note or reminder, see what's due.
+     alt-m = 'exec-and-forget $HOME/.local/bin/kshell trigger recall_toggle'
+
      # The screen border (the bar's glass carried around the screen edge).
      alt-b = 'exec-and-forget $HOME/.local/bin/kshell trigger border_toggle'
 
