@@ -74,15 +74,15 @@
 (add-hook 'text-mode-hook #'display-line-numbers-mode)
 
 ;; ═════════════════════════════════════════════════════════════════════
-;;  3. Look: dusk + glass
+;;  3. Look: dusk
 ;; ═════════════════════════════════════════════════════════════════════
 (set-face-attribute 'default nil :family "JetBrainsMono Nerd Font Mono" :height 160)
 (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono Nerd Font Mono")
 (set-face-attribute 'variable-pitch nil :family "SF Pro Text")
 (load-theme 'dusk t)
 
-;; Glass levels: SPC u g cycles them.  Lower alpha = more wallpaper.
-(defvar kayden-glass-levels '(0.62 0.8 1.0))
+;; Solid by default; SPC u g cycles to see-through levels.  Lower alpha = more wallpaper.
+(defvar kayden-glass-levels '(1.0 0.8 0.62))
 (defun kayden-glass-apply (&optional frame)
   "Give FRAME the dusk glass (blur needs emacs-plus's frame-transparency patch)."
   (with-selected-frame (or frame (selected-frame))

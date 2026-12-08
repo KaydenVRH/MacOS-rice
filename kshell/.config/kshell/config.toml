@@ -37,8 +37,7 @@ highlight = "#F4AE8A"
 foreground = "#E4DCF3"
 dim = "#8A80A6"
 mid = "#E58FB6"
-background = "#16122A8C"
-glass = "clear"
+background = "#16122ACC"
 
 # Script launcher (trigger with `kshell trigger script_launcher_toggle`)
 [script_launcher]
@@ -615,12 +614,7 @@ highlight      = "#F4AE8A"
 foreground     = "#E4DCF3"
 dim            = "#8A80A6"
 mid            = "#E58FB6"
-background     = "#16122A8C"   # thin: the glass does the work
-# Clear glass, as in Zed's Dusk Glass: no material, the wallpaper bright and
-# saturated through the blur, a specular rim and sheen on every pane, a glint
-# sweeping each panel as it opens (see kshell's Glass.swift).
-glass          = "clear"
-opacity        = 0.62
+background     = "#16122ACC"
 
 [[theme_launcher.themes]]
 # Paper: a notebook, and the one light theme. Warm cream paper, near-black

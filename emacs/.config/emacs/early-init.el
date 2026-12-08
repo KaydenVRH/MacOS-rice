@@ -21,7 +21,7 @@
       frame-resize-pixelwise t
       window-resize-pixelwise t)
 
-;; ── frame look: no chrome, dusk ground, glass ──────────────────────
+;; ── frame look: no chrome, solid dusk ground ───────────────────────
 ;; ns-background-blur / ns-alpha-elements come from emacs-plus's
 ;; `frame-transparency' patch; on other builds they are just ignored.
 (dolist (p '((menu-bar-lines . 0)
@@ -34,7 +34,7 @@
              (background-color . "#16122a")
              (foreground-color . "#e4dcf3")
              (width . 140) (height . 45)
-             (alpha-background . 0.62)
+             (alpha-background . 1.0)
              (ns-background-blur . 40)
              (ns-alpha-elements ns-alpha-default ns-alpha-fringe ns-alpha-glyphs)))
   (push p default-frame-alist))
