@@ -1,0 +1,5 @@
+# emacs-plus build: real macOS background blur (alpha-background + ns-background-blur)
+icon: modern-purple-flat
+patches:
+  - frame-transparency
+inject_path: true

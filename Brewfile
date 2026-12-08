@@ -3,6 +3,7 @@
 
 tap "nikitabobko/tap"
 tap "felixkratz/formulae"
+tap "d12frosted/emacs-plus"
 tap "kaydenvrh/tap"
 
 # The desktop: tiling, the shell over it, live wallpapers, window borders
@@ -39,3 +40,4 @@ brew "kaydenvrh/tap/yt-tui"
 # Linking the configs into place
 brew "stow"
 cask "zed"
+brew "d12frosted/emacs-plus/emacs-plus"   # built with ~/.config/emacs-plus/build.yml (blur patch)

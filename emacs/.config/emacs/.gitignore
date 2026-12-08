@@ -1,0 +1,14 @@
+elpa/
+eln-cache/
+tree-sitter/
+var/
+auto-save-list/
+custom.el
+history
+recentf
+places
+projects
+savehist
+transient/
+treemacs-persist*
+.cache/
