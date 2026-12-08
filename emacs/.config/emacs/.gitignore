@@ -12,3 +12,5 @@ savehist
 transient/
 treemacs-persist*
 .cache/
+*.eld
+bookmarks
