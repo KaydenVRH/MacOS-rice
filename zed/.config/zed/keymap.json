@@ -1,0 +1,160 @@
+// Zed keymap — ked + neovim muscle memory.  Space is the leader (like nvim).
+// Later blocks win over earlier ones in the same context, so the completion
+// menu block sits at the bottom.
+//
+//  ked (ctrl, any editor)           nvim (space leader, normal/visual)
+//  ctrl-p  find files               space f f  find files      space f p  recent projects
+//  ctrl-e  run file (go run)        space f d  ~/dotfiles      space f w  ~/Downloads
+//  ctrl-s  save                     space f D  ~/Documents     space f g  grep project
+//  ctrl-c  close buffer (normal)    space e    file tree       space t t  terminal
+//  ctrl-v  preview (markdown)       space b c  close buffer    space b p  pick buffer
+//  ctrl-k  help (keymap)            space r    run file        space q q  quit Zed
+//  ctrl-l  command palette          space l g  lazygit
+//  ctrl-t  theme picker             space o a / space a a  new Claude thread
+//  ctrl-j  terminal                 space o t / space a t  toggle agent panel
+//  ctrl-f  file tree                space o s / space a s  send selection to Claude (visual)
+//  tab / shift-tab  next/prev buf   space a c  claude CLI in a terminal tab
+//  insert ctrl-a  paste             ctrl-\  terminal (toggleterm)
+//  completion: ctrl-n/ctrl-p move, tab/enter/ctrl-y accept, ctrl-e close, ctrl-space open
+//
+//  Go:  space g r run pkg · space g t test pkg · space g T test func under cursor
+//       space g a test all · space g v vet · space g m mod tidy · space d debug (Delve)
+//  LSP (Zed vim defaults, same as nvim 0.11): g d definition · K hover · g r n / c d rename
+//       g r a / g . code actions · ] d / [ d diagnostics · g r r references
+[
+  // ── ked globals: normal + visual ───────────────────────────────────
+  {
+    "context": "Editor && mode == full && (vim_mode == normal || vim_mode == visual) && !menu",
+    "bindings": {
+      "ctrl-p": "file_finder::Toggle",
+      "ctrl-e": ["task::Spawn", { "task_name": "go: run file" }],
+      "ctrl-s": "workspace::Save",
+      "ctrl-c": "pane::CloseActiveItem",
+      "ctrl-k": "zed::OpenKeymap",
+      "ctrl-l": "command_palette::Toggle",
+      "ctrl-t": "theme_selector::Toggle",
+      "ctrl-j": "terminal_panel::Toggle",
+      "ctrl-f": "workspace::ToggleLeftDock",
+      "ctrl-\\": "terminal_panel::Toggle"
+    }
+  },
+  {
+    "context": "Editor && mode == full && vim_mode == normal && !menu",
+    "bindings": {
+      "tab": "pane::ActivateNextItem",
+      "shift-tab": "pane::ActivatePreviousItem"
+    }
+  },
+  {
+    // ked's ctrl-v preview, only where there is something to preview
+    "context": "Editor && mode == full && vim_mode == normal && extension == md",
+    "bindings": { "ctrl-v": "markdown::OpenPreviewToTheSide" }
+  },
+
+  // ── ked globals: insert ────────────────────────────────────────────
+  {
+    "context": "Editor && mode == full && vim_mode == insert",
+    "bindings": {
+      "ctrl-s": "workspace::Save",
+      "ctrl-p": "file_finder::Toggle",
+      "ctrl-e": ["task::Spawn", { "task_name": "go: run file" }],
+      "ctrl-a": "editor::Paste",
+      "ctrl-space": "editor::ShowCompletions"
+    }
+  },
+
+  // ── space leader (nvim) ────────────────────────────────────────────
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "space f f": "file_finder::Toggle",
+      "space f p": ["task::Spawn", { "task_name": "open: projects" }],
+      "space f r": "projects::OpenRecent",
+      "space f d": ["task::Spawn", { "task_name": "open: dotfiles" }],
+      "space f w": ["task::Spawn", { "task_name": "open: downloads" }],
+      "space f shift-d": ["task::Spawn", { "task_name": "open: documents" }],
+      "space f g": "pane::DeploySearch",
+      "space f s": "outline::Toggle",
+      "space e": "workspace::ToggleLeftDock",
+      "space t t": "terminal_panel::Toggle",
+      "space b c": "pane::CloseActiveItem",
+      "space b p": "tab_switcher::Toggle",
+      "space r": ["task::Spawn", { "task_name": "go: run file" }],
+      "space q q": "zed::Quit",
+      "space l g": ["task::Spawn", { "task_name": "lazygit" }],
+
+      // Claude (was opencode on space o — same keys, now Claude)
+      "space o a": ["agent::NewExternalAgentThread", { "agent": "claude-acp" }],
+      "space o t": "agent::ToggleFocus",
+      "space a a": ["agent::NewExternalAgentThread", { "agent": "claude-acp" }],
+      "space a t": "agent::ToggleFocus",
+      "space a c": ["task::Spawn", { "task_name": "claude (terminal)" }],
+
+      // Go
+      "space g r": ["task::Spawn", { "task_name": "go: run package" }],
+      "space g t": ["task::Spawn", { "task_name": "go: test package" }],
+      "space g shift-t": ["task::Spawn", { "task_name": "go: test this function" }],
+      "space g a": ["task::Spawn", { "task_name": "go: test all" }],
+      "space g v": ["task::Spawn", { "task_name": "go: vet" }],
+      "space g m": ["task::Spawn", { "task_name": "go: mod tidy" }],
+      "space d": "debugger::Start",
+      "space c a": "editor::ToggleCodeActions",
+      "space c f": "editor::Format"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == visual && !menu",
+    "bindings": {
+      "space o s": "agent::AddSelectionToThread",
+      "space o a": "agent::AddSelectionToThread",
+      "space a s": "agent::AddSelectionToThread"
+    }
+  },
+
+  // ── panels / terminal ──────────────────────────────────────────────
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "space e": "workspace::ToggleLeftDock",
+      "ctrl-f": "workspace::ToggleLeftDock",
+      "ctrl-p": "file_finder::Toggle",
+      "space f f": "file_finder::Toggle"
+    }
+  },
+  {
+    "context": "EmptyPane || SharedScreen",
+    "bindings": {
+      "ctrl-p": "file_finder::Toggle",
+      "space f f": "file_finder::Toggle",
+      "space f r": "projects::OpenRecent",
+      "space e": "workspace::ToggleLeftDock",
+      "space a a": ["agent::NewExternalAgentThread", { "agent": "claude-acp" }]
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-j": "terminal_panel::Toggle",
+      "ctrl-\\": "terminal_panel::Toggle"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-\\": "terminal_panel::Toggle"
+    }
+  },
+
+  // ── completion menu (ked) — keep last ─────────────────────────────
+  {
+    "context": "Editor && showing_completions",
+    "bindings": {
+      "ctrl-n": "editor::ContextMenuNext",
+      "ctrl-p": "editor::ContextMenuPrevious",
+      "tab": "editor::ConfirmCompletion",
+      "enter": "editor::ConfirmCompletion",
+      "ctrl-y": "editor::ConfirmCompletion",
+      "ctrl-e": "editor::Cancel"
+    }
+  }
+]

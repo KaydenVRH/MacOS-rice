@@ -38,3 +38,4 @@ brew "kaydenvrh/tap/yt-tui"
 
 # Linking the configs into place
 brew "stow"
+cask "zed"

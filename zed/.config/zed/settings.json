@@ -1,0 +1,113 @@
+// Zed — kayden's settings (Dusk Glass, vim, Go).  Lives in ~/dotfiles/zed (stowed).
+// Keys:   keymap.json   (ked + neovim muscle memory, space = leader)
+// Tasks:  tasks.json    (go run / test / vet / tidy, lazygit, claude CLI)
+// Theme:  themes/dusk.json  ("Dusk Glass" = blurred, "Dusk" = opaque fallback)
+{
+  // ── look ────────────────────────────────────────────────
+  "cli_default_open_behavior": "existing_window",
+  "theme": {
+    "mode": "dark",
+    "light": "Dusk",
+    "dark": "Dusk Glass"
+  },
+  "icon_theme": "Zed (Default)",
+  "ui_font_family": ".ZedSans",
+  "ui_font_size": 16,
+  "buffer_font_family": "JetBrainsMono Nerd Font Mono",
+  "buffer_font_size": 16,
+  "buffer_line_height": "comfortable",
+  "buffer_font_features": { "calt": true, "liga": true },
+  "agent_ui_font_size": 15,
+  "agent_buffer_font_size": 14,
+  "cursor_blink": false,
+  "current_line_highlight": "all",
+  "colorize_brackets": true,
+  "unnecessary_code_fade": 0.4,
+  "show_whitespaces": "selection",
+  "vertical_scroll_margin": 3, // ked's scrolloff
+  "relative_line_numbers": "enabled", // like your nvim
+  "minimap": { "show": "never" },
+  "scrollbar": { "show": "auto", "git_diff": true, "diagnostics": "all" },
+  "indent_guides": { "enabled": true, "coloring": "fixed" },
+  "sticky_scroll": { "enabled": true },
+  "gutter": { "line_numbers": true, "folds": true, "runnables": true, "breakpoints": true },
+  "tab_bar": { "show": true, "show_nav_history_buttons": false },
+  "tabs": { "file_icons": true, "git_status": true, "show_diagnostics": "errors" },
+  "title_bar": { "show_branch_status_icon": true, "show_onboarding_banner": false, "show_user_picture": false },
+  "toolbar": { "breadcrumbs": true, "quick_actions": false },
+  "active_pane_modifiers": { "inactive_opacity": 0.75 }, // like nvim's NormalNC dimming
+  "project_panel": { "dock": "left", "default_width": 260, "git_status": true, "indent_size": 14 },
+  "outline_panel": { "dock": "right" },
+  "terminal": {
+    "dock": "bottom",
+    "font_family": "JetBrainsMono Nerd Font Mono",
+    "font_size": 14,
+    "blinking": "off",
+    "toolbar": { "breadcrumbs": false }
+  },
+  "which_key": { "enabled": true, "delay_ms": 400 }, // like which-key.nvim
+
+  // ── vim ─────────────────────────────────────────────────
+  "vim_mode": true,
+  "vim": {
+    "use_system_clipboard": "always",
+    "use_smartcase_find": true,
+    "highlight_on_yank_duration": 200,
+    "cursor_shape": { "normal": "block", "insert": "bar", "visual": "block", "replace": "underline" }
+  },
+
+  // ── code intelligence (Go first) ────────────────────────
+  "inlay_hints": { "enabled": true, "show_background": true },
+  "code_lens": "on", // "run test" / "run benchmark" above Go tests
+  "auto_signature_help": true,
+  "show_signature_help_after_edits": true,
+  "hover_popover_delay": 250,
+  "diagnostics": { "inline": { "enabled": true, "min_column": 60 } },
+  "lsp": {
+    "gopls": {
+      // gopls lives in ~/go/bin; pinned so Zed never fetches its own copy.
+      "binary": { "path": "/Users/kayden/go/bin/gopls" },
+      "initialization_options": {
+        "hints": {
+          "assignVariableTypes": true,
+          "compositeLiteralFields": true,
+          "compositeLiteralTypes": true,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "parameterNames": true,
+          "rangeVariableTypes": true
+        },
+        "usePlaceholders": true,
+        "staticcheck": true,
+        "gofumpt": false
+      }
+    }
+  },
+  "languages": {
+    "Go": {
+      "format_on_save": "on",
+      "hard_tabs": true,
+      "tab_size": 4,
+      "code_actions_on_format": { "source.organizeImports": true },
+      "debuggers": ["Delve"]
+    }
+  },
+
+  // ── AI: talk to Claude ──────────────────────────────────
+  // space a a = new Claude thread, space a t = toggle the agent panel,
+  // space a s (visual) = send selection to the thread.  Run /login in a
+  // Claude thread once if it asks.
+  "agent_servers": {
+    "claude-acp": { "type": "registry" },
+    "opencode": { "type": "registry" }
+  },
+  "agent": {
+    "dock": "right",
+    "play_sound_when_agent_done": "when_hidden"
+  },
+
+  // ── misc ────────────────────────────────────────────────
+  "restore_on_startup": "last_session",
+  "autosave": "off",
+  "telemetry": { "diagnostics": false, "metrics": false }
+}

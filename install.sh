@@ -12,7 +12,7 @@ set -euo pipefail
 REPO="https://github.com/KaydenVRH/MacOS-rice.git"
 # The configs refer to ~/dotfiles (scripts, wallpapers), so that is where it goes.
 DOTFILES="$HOME/dotfiles"
-PACKAGES=(aerospace claude fastfetch ghostty herdr kitty kshell nvim tmux)
+PACKAGES=(aerospace claude fastfetch ghostty herdr kitty kshell nvim tmux zed)
 THEME="${THEME:-Eclipse}"
 
 say() { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$1"; }
