@@ -256,7 +256,7 @@ vim.cmd([[cnoreabbrev q! bdelete!]])
 vim.cmd([[cnoreabbrev wq w \| bdelete]])
 vim.keymap.set("n", "<leader>qq", "<cmd>qa<CR>", { silent = true, desc = "Quit all" })
 
-vim.cmd.colorscheme("solitude")
+vim.cmd.colorscheme("eclipse-aurora")
 require("rainbow")
 
 
@@ -315,10 +315,10 @@ require("lazy").setup({
     config = function()
       local c = {
         bg     = "none",
-        fg     = "#CACCCC",
-        dim    = "#798186",
-        accent = "#A8ADB0",
-        mid    = "#BFB39A",
+        fg     = "#E3F6F5",
+        dim    = "#5F8A8C",
+        accent = "#6FF2C2",
+        mid    = "#C08CFF",
       }
       require("lualine").setup({
         options = {
@@ -452,37 +452,101 @@ require("lazy").setup({
   },
 
   -- ── LSP ───────────────────────────────────────────────────────
+  -- Neovim 0.11+'s own LSP setup (vim.lsp.config / vim.lsp.enable) with
+  -- nvim-lspconfig's server definitions. mason-lspconfig installs the servers
+  -- below and switches on every server mason has installed; rust-analyzer
+  -- comes from rustup instead, so it's switched on here.
   {
     "neovim/nvim-lspconfig",
     dependencies = {
+      "williamboman/mason.nvim",
       "williamboman/mason-lspconfig.nvim",
       "hrsh7th/cmp-nvim-lsp",
     },
     config = function()
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
+      -- every server: what nvim-cmp can complete (snippets, docs, …)
+      vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
+
+      vim.lsp.config("lua_ls", {
+        settings = {
+          Lua = {
+            runtime = { version = "LuaJIT" },
+            diagnostics = { globals = { "vim" } },
+            workspace = {
+              library = vim.api.nvim_get_runtime_file("", true),
+              checkThirdParty = false,
+            },
+            telemetry = { enable = false },
+          },
+        },
+      })
+
+      -- rustup's rust-analyzer (`rustup component add rust-analyzer`), with
+      -- clippy's lints on save
+      local ra = vim.fn.exepath("rust-analyzer")
+      if ra == "" then ra = vim.fn.expand("~/.cargo/bin/rust-analyzer") end
+      vim.lsp.config("rust_analyzer", {
+        cmd = { ra },
+        settings = {
+          ["rust-analyzer"] = {
+            check = { command = "clippy" },
+            cargo = { allFeatures = true },
+          },
+        },
+      })
+
       require("mason-lspconfig").setup({
         ensure_installed = { "lua_ls", "bashls", "pyright", "gopls" },
-        handlers = {
-          function(server_name)
-            require("lspconfig")[server_name].setup({ capabilities = capabilities })
-          end,
-          lua_ls = function()
-            require("lspconfig").lua_ls.setup({
-              capabilities = capabilities,
-              settings = {
-                Lua = {
-                  runtime = { version = "LuaJIT" },
-                  diagnostics = { globals = { "vim" } },
-                  workspace = {
-                    library = vim.api.nvim_get_runtime_file("", true),
-                    checkThirdParty = false,
-                  },
-                  telemetry = { enable = false },
-                },
-              },
-            })
-          end,
+        automatic_enable = true,
+      })
+      if vim.fn.executable(ra) == 1 then
+        vim.lsp.enable("rust_analyzer")
+      end
+
+      -- how problems show: a dot and the message at the end of the line,
+      -- the worst first, icons in the gutter, a rounded popup for the rest
+      vim.diagnostic.config({
+        virtual_text = { prefix = "●", spacing = 2 },
+        severity_sort = true,
+        underline = true,
+        update_in_insert = false,
+        float = { border = "rounded", source = true },
+        signs = {
+          text = {
+            [vim.diagnostic.severity.ERROR] = " ",
+            [vim.diagnostic.severity.WARN] = " ",
+            [vim.diagnostic.severity.INFO] = " ",
+            [vim.diagnostic.severity.HINT] = "󰌵 ",
+          },
         },
+      })
+
+      -- keys, once a server is on the buffer. Neovim already gives K (hover),
+      -- grn (rename), gra (code action), grr (references), gri
+      -- (implementation), gO (symbols), [d / ]d (problems), <C-s> (signature
+      -- help while typing); these add the rest.
+      vim.api.nvim_create_autocmd("LspAttach", {
+        group = vim.api.nvim_create_augroup("lsp-keys", { clear = true }),
+        callback = function(ev)
+          local map = function(keys, fn, desc, mode)
+            vim.keymap.set(mode or "n", keys, fn, { buffer = ev.buf, desc = desc, silent = true })
+          end
+          map("gd", vim.lsp.buf.definition, "Go to definition")
+          map("gD", vim.lsp.buf.declaration, "Go to declaration")
+          map("gy", vim.lsp.buf.type_definition, "Go to type definition")
+          map("K", function() vim.lsp.buf.hover({ border = "rounded" }) end, "Hover docs")
+          map("<leader>ca", vim.lsp.buf.code_action, "Code action", { "n", "v" })
+          map("<leader>cr", vim.lsp.buf.rename, "Rename")
+          map("<leader>cf", function() vim.lsp.buf.format({ async = true }) end, "Format")
+          map("<leader>cd", vim.diagnostic.open_float, "Problem here")
+          map("<leader>cR", "<cmd>Telescope lsp_references<CR>", "References")
+          map("<leader>cs", "<cmd>Telescope lsp_document_symbols<CR>", "Symbols in file")
+          map("<leader>cS", "<cmd>Telescope lsp_dynamic_workspace_symbols<CR>", "Symbols in project")
+          map("<leader>cD", "<cmd>Telescope diagnostics<CR>", "All problems")
+          map("<leader>ch", function()
+            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }), { bufnr = ev.buf })
+          end, "Toggle inlay hints")
+        end,
       })
     end,
   },
