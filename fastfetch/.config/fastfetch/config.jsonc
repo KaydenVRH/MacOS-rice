@@ -2,11 +2,20 @@
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "logo": {
     "type": "file",
-    "source": "~/.config/fastfetch/stark-reactor.txt",
+    "source": "~/.config/fastfetch/neon-violet.txt",
     "padding": {
       "left": 1,
       "right": 6,
       "top": 0
+    }
+  },
+  // Neon Violet: orchid keys, a violet title, the separator dim violet
+  "display": {
+    "color": {
+      "keys": "38;2;228;121;255",
+      "title": "38;2;168;58;255",
+      "output": "38;2;241;228;255",
+      "separator": "38;2;128;96;168"
     }
   },
   "modules": [
