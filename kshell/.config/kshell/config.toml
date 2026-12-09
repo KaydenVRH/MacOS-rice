@@ -31,12 +31,13 @@ icon_font_size  = 19
 # "$foreground", "$dim", "$mid", "$background" — resolved from [theme] below,
 # so the theme switcher only has to rewrite that section.
 [theme]
-name = "Solitude"
-accent = "#A8ADB0"
-highlight = "#D9CCAF"
-foreground = "#CACCCC"
-dim = "#798186"
-mid = "#BFB39A"
+name = "Dusk"
+accent = "#B39DF2"
+highlight = "#F4AE8A"
+foreground = "#E4DCF3"
+dim = "#8A80A6"
+mid = "#E58FB6"
+background = "#16122ACC"
 
 # Script launcher (trigger with `kshell trigger script_launcher_toggle`)
 [script_launcher]
@@ -594,15 +595,68 @@ dim            = "#798186"
 mid            = "#BFB39A"
 
 [[theme_launcher.themes]]
-# Dusk: the sky just after sunset. A deep plum-indigo ground, lavender for
-# anything that moves running into a warm peach, rose and mint in the
-# terminal. The wallpaper is lwp's `dusk` shader: a twilight sky over soft
-# hills, a crescent moon, the first stars, clouds drifting over minutes.
-# A flagship of its own, the evening seen from orbit: menus are born out of a
-# star as a widening portal, skies of stars and nebulae under a planet's
-# horizon; a starry bar with a planet for the workspace and tonight's moon by
-# the clock; warp on workspace switches (`kshell trigger dusk_fall`).
+# Dusk: the evening seen from orbit. Lavender running into peach on a
+# plum-indigo night, rose between them. Every outline — the bar, the menus,
+# the focused window — glows lavender into peach and breathes, and in gusts
+# stardust rises off them, a shimmer crosses them, a comet traces them and
+# their corner stars glint. Menus are born out of a star as a widening portal
+# (`kshell trigger dusk_fall` replays the switch-in). Its wallpaper, lwp's
+# `dusk-orbit`: a planet's night side with the sunrise along its atmosphere,
+# cities glittering, the galaxy and a crescent moon above.
 name           = "Dusk"
+variant        = "Orbit"          # its name in the variant menu
+kitty          = "dusk.conf"
+nvim           = "dusk"
+claude         = "dusk"
+wallpaper      = "~/dotfiles/wallpapers/dusk-orbit.png"
+shader         = "dusk-orbit"
+accent         = "#B39DF2"
+highlight      = "#F4AE8A"
+foreground     = "#E4DCF3"
+dim            = "#8A80A6"
+mid            = "#E58FB6"
+background     = "#16122ACC"
+
+# Dusk's other skies, from the dots on its card.
+[[theme_launcher.themes]]
+# Nebula: deep space, a nebula of lavender and rose with a peach heart.
+name           = "Dusk Nebula"
+variant_of     = "Dusk"
+variant        = "Nebula"
+kitty          = "dusk.conf"
+nvim           = "dusk"
+claude         = "dusk"
+wallpaper      = "~/dotfiles/wallpapers/dusk-nebula.png"
+shader         = "dusk-nebula"
+accent         = "#B39DF2"
+highlight      = "#F4AE8A"
+foreground     = "#E4DCF3"
+dim            = "#8A80A6"
+mid            = "#E58FB6"
+background     = "#16122ACC"
+
+[[theme_launcher.themes]]
+# Rings: a ringed giant in plum, lavender and rose, two small moons.
+name           = "Dusk Rings"
+variant_of     = "Dusk"
+variant        = "Rings"
+kitty          = "dusk.conf"
+nvim           = "dusk"
+claude         = "dusk"
+wallpaper      = "~/dotfiles/wallpapers/dusk-rings.png"
+shader         = "dusk-rings"
+accent         = "#B39DF2"
+highlight      = "#F4AE8A"
+foreground     = "#E4DCF3"
+dim            = "#8A80A6"
+mid            = "#E58FB6"
+background     = "#16122ACC"
+
+[[theme_launcher.themes]]
+# Lake: the evening over a still lake, mountains, a crescent moon, fireflies.
+name           = "Dusk Lake"
+variant_of     = "Dusk"
+variant        = "Lake"
 kitty          = "dusk.conf"
 nvim           = "dusk"
 claude         = "dusk"
