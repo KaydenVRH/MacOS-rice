@@ -256,7 +256,7 @@ vim.cmd([[cnoreabbrev q! bdelete!]])
 vim.cmd([[cnoreabbrev wq w \| bdelete]])
 vim.keymap.set("n", "<leader>qq", "<cmd>qa<CR>", { silent = true, desc = "Quit all" })
 
-vim.cmd.colorscheme("arcane")
+vim.cmd.colorscheme("solitude")
 require("rainbow")
 
 
@@ -315,10 +315,10 @@ require("lazy").setup({
     config = function()
       local c = {
         bg     = "none",
-        fg     = "#ECDFFF",
-        dim    = "#7D6A9E",
-        accent = "#B56CFF",
-        mid    = "#7DF0FF",
+        fg     = "#CACCCC",
+        dim    = "#798186",
+        accent = "#A8ADB0",
+        mid    = "#BFB39A",
       }
       require("lualine").setup({
         options = {
@@ -718,6 +718,27 @@ vim.keymap.set("n", "<leader>r", function()
     lua = "lua %",
     go = "go run %",
   }
+  if ft == "rust" then
+    -- a Cargo project runs with cargo from its root (a file in src/bin/
+    -- as its own binary); a lone .rs file is compiled with rustc and run
+    local file = vim.fn.expand("%:p")
+    local manifest = vim.fs.find("Cargo.toml", { upward = true, path = vim.fn.expand("%:p:h") })[1]
+    if manifest then
+      local root = vim.fs.dirname(manifest)
+      local bin = file:match("/src/bin/([^/]+)%.rs$") or file:match("/src/bin/([^/]+)/main%.rs$")
+      if not bin and vim.fn.isdirectory(root .. "/src/bin") == 1 then
+        -- more than one binary: cargo needs telling which; the package's own
+        for line in io.lines(manifest) do
+          local name = line:match('^%s*name%s*=%s*"(.-)"')
+          if name then bin = name break end
+        end
+      end
+      runners.rust = 'cd "' .. root .. '" && cargo run -q' .. (bin and (" --bin " .. bin) or "")
+    else
+      local out = vim.fn.tempname()
+      runners.rust = 'rustc --edition 2021 "' .. file .. '" -o "' .. out .. '" && "' .. out .. '"'
+    end
+  end
   if runners[ft] then
     vim.cmd("TermExec cmd='" .. runners[ft] .. "'")
   else
