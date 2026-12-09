@@ -256,7 +256,7 @@ vim.cmd([[cnoreabbrev q! bdelete!]])
 vim.cmd([[cnoreabbrev wq w \| bdelete]])
 vim.keymap.set("n", "<leader>qq", "<cmd>qa<CR>", { silent = true, desc = "Quit all" })
 
-vim.cmd.colorscheme("neon")
+vim.cmd.colorscheme("arcane")
 require("rainbow")
 
 
@@ -315,10 +315,10 @@ require("lazy").setup({
     config = function()
       local c = {
         bg     = "none",
-        fg     = "#F5E6FF",
-        dim    = "#7A5C99",
-        accent = "#FF2E97",
-        mid    = "#FFD23F",
+        fg     = "#ECDFFF",
+        dim    = "#7D6A9E",
+        accent = "#B56CFF",
+        mid    = "#7DF0FF",
       }
       require("lualine").setup({
         options = {
@@ -559,6 +559,28 @@ require("lazy").setup({
         nvim_tree = { enabled = true },
       },
     },
+  },
+
+  -- ── MARKDOWN RENDER (notes) ───────────────────────────────────
+  -- Big headings via kitty's text sizing protocol (OSC 66, kitty >= 0.40).
+  -- <leader>m is the music player, so notes live under <leader>n.
+  {
+    "denny0223/md-render.nvim",
+    version = false,
+    cmd = "MdRender",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    keys = {
+      { "<leader>nv", "<cmd>botright vert MdRender split<CR>", desc = "Notes: preview split" },
+      { "<leader>np", "<Plug>(md-render-preview)",     desc = "Notes: float preview" },
+      { "<leader>nt", "<Plug>(md-render-preview-tab)", desc = "Notes: tab preview" },
+      { "<leader>nr", "<Plug>(md-render-toggle)",      desc = "Notes: toggle render in place" },
+      { "<leader>na", "<cmd>MdRender auto toggle<CR>", desc = "Notes: auto-render outside insert" },
+      { "<leader>ns", "<cmd>MdRender textsize toggle<CR>", desc = "Notes: toggle big headings" },
+    },
+    config = function()
+      require("md-render.text_size").setup({ enabled = true, backend = "auto" })
+      require("md-render.icons").setup({ style = "nerd" }) -- kitty uses JetBrainsMono Nerd Font
+    end,
   },
 
   -- ── OPENCODE ──────────────────────────────────────────────────
