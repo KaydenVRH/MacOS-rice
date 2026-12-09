@@ -31,13 +31,12 @@ icon_font_size  = 19
 # "$foreground", "$dim", "$mid", "$background" — resolved from [theme] below,
 # so the theme switcher only has to rewrite that section.
 [theme]
-name = "Dusk"
-accent = "#B39DF2"
-highlight = "#F4AE8A"
-foreground = "#E4DCF3"
-dim = "#8A80A6"
-mid = "#E58FB6"
-background = "#16122ACC"
+name = "Solitude"
+accent = "#A8ADB0"
+highlight = "#D9CCAF"
+foreground = "#CACCCC"
+dim = "#798186"
+mid = "#BFB39A"
 
 # Script launcher (trigger with `kshell trigger script_launcher_toggle`)
 [script_launcher]
@@ -575,34 +574,34 @@ dim            = "#5E5A6E"
 mid            = "#FF6A2B"
 
 [[theme_launcher.themes]]
-# Solitude: flat dark slate, crisp hairlines and one ember. Grey text, cool
-# slate for anything that moves, an ember caret on what you've picked and an
-# ember tick on the focus border. The wallpaper is a still slate dusk (lwp's
-# `solitude` shader: a dark gradient with one faint ember glow low on the
-# horizon, all but static). Nothing glows and nothing drifts: panels are square
-# with one corner folded back, snapping out of an ember hairline in about a
-# tenth of a second with no overshoot and shutting faster still. Switching to it
-# draws one ember line across the screen and leaves slate behind it.
+# Solitude: flat dark slate, crisp hairlines and one bone white, like old
+# paper. Grey text, cool slate for anything that moves, a bone caret on what
+# you've picked and a bone tick on the focus border. No live wallpaper: just
+# the still picture. Nothing glows and nothing drifts: panels are square with
+# one corner folded back, snapping out of a bone hairline in about a tenth of a
+# second with no overshoot and shutting faster still. Switching to it draws
+# one bone line across the screen and leaves slate behind it.
 name           = "Solitude"
-variant        = "Ember"          # its name in the variant menu
+variant        = "Bone"           # its name in the variant menu
 kitty          = "solitude.conf"
 nvim           = "solitude"
 claude         = "solitude"
-wallpaper      = "~/dotfiles/wallpapers/solitude.png"
-shader         = "solitude"
+wallpaper      = "~/dotfiles/wallpapers/solitude.jpg"
 accent         = "#A8ADB0"
-highlight      = "#DE6145"
+highlight      = "#D9CCAF"
 foreground     = "#CACCCC"
 dim            = "#798186"
-mid            = "#D87C4A"
+mid            = "#BFB39A"
 
 [[theme_launcher.themes]]
 # Dusk: the sky just after sunset. A deep plum-indigo ground, lavender for
 # anything that moves running into a warm peach, rose and mint in the
 # terminal. The wallpaper is lwp's `dusk` shader: a twilight sky over soft
 # hills, a crescent moon, the first stars, clouds drifting over minutes.
-# Panels are soft and quick (the calm look, shared with Paper and Moss): they
-# rise out of 96% in about a seventh of a second and close faster still.
+# A flagship of its own, the evening seen from orbit: menus are born out of a
+# star as a widening portal, skies of stars and nebulae under a planet's
+# horizon; a starry bar with a planet for the workspace and tonight's moon by
+# the clock; warp on workspace switches (`kshell trigger dusk_fall`).
 name           = "Dusk"
 kitty          = "dusk.conf"
 nvim           = "dusk"
