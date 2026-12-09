@@ -406,6 +406,10 @@ require("lazy").setup({
   },
 
   -- ── FILE TREE ─────────────────────────────────────────────────
+  -- neo-tree as a sidebar you drive with hjkl: l opens a file or steps into a
+  -- folder, h steps back out, L opens a file but stays in the tree. Tabs on
+  -- top switch between the files, git's changes and the file's outline (LSP).
+  -- ? lists every key.
   {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",
@@ -415,9 +419,219 @@ require("lazy").setup({
       "MunifTanjim/nui.nvim",
     },
     config = function()
+      local renderer = require("neo-tree.ui.renderer")
+      local function expandable(node)
+        return node.type == "directory" or node:has_children()
+      end
+
+      -- git's colours from the theme's own: added like a diff's plus, changed
+      -- like a warning, deleted like an error, ignored like a comment
+      local function colours()
+        local function fg(...)
+          for _, name in ipairs({ ... }) do
+            local h = vim.api.nvim_get_hl(0, { name = name, link = false })
+            if h.fg then return h.fg end
+          end
+        end
+        local set = vim.api.nvim_set_hl
+        local added = fg("@diff.plus", "String")
+        local changed = fg("DiagnosticWarn")
+        local deleted = fg("DiagnosticError")
+        local comment = fg("Comment")
+        local accent = fg("Directory", "Title")
+        set(0, "NeoTreeGitAdded", { fg = added })
+        set(0, "NeoTreeGitStaged", { fg = added })
+        set(0, "NeoTreeGitUntracked", { fg = added, italic = true })
+        set(0, "NeoTreeGitModified", { fg = changed })
+        set(0, "NeoTreeGitUnstaged", { fg = changed })
+        set(0, "NeoTreeGitDeleted", { fg = deleted })
+        set(0, "NeoTreeGitConflict", { fg = deleted, bold = true })
+        set(0, "NeoTreeGitIgnored", { fg = comment, italic = true })
+        set(0, "NeoTreeModified", { fg = changed })
+        set(0, "NeoTreeExpander", { fg = comment })
+        set(0, "NeoTreeDotfile", { fg = comment })
+        set(0, "NeoTreeHiddenByName", { fg = comment, italic = true })
+        set(0, "NeoTreeFileNameOpened", { fg = fg("Normal"), bold = true })
+        set(0, "NeoTreeTabActive", { fg = accent, bold = true, underline = true })
+        set(0, "NeoTreeTabInactive", { fg = comment })
+        set(0, "NeoTreeTabSeparatorActive", { fg = comment })
+        set(0, "NeoTreeTabSeparatorInactive", { fg = comment })
+        -- the line you're on: the theme's selection behind the names, so they
+        -- keep their colours and stay readable
+        local sel = vim.api.nvim_get_hl(0, { name = "Visual", link = false }).bg
+          or vim.api.nvim_get_hl(0, { name = "CursorLine", link = false }).bg
+        set(0, "NeoTreeCursorLine", { bg = sel, bold = true })
+        set(0, "NeoTreeFloatBorder", { link = "FloatBorder" })
+        set(0, "NeoTreeFloatTitle", { link = "Title" })
+      end
+      vim.api.nvim_create_autocmd("ColorScheme", {
+        group = vim.api.nvim_create_augroup("neo-tree-colours", { clear = true }),
+        callback = colours,
+      })
+      colours()
+
       require("neo-tree").setup({
-        window = { width = 30 },
-        filesystem = { filtered_items = { hide_dotfiles = false } },
+        close_if_last_window = true,
+        popup_border_style = "rounded",
+        enable_git_status = true,
+        enable_diagnostics = true,
+        sources = { "filesystem", "git_status", "document_symbols" },
+        source_selector = {
+          winbar = true,
+          content_layout = "center",
+          tabs_layout = "equal",
+          separator = "",
+          sources = {
+            { source = "filesystem", display_name = "󰉓 Files" },
+            { source = "git_status", display_name = "󰊢 Git" },
+            { source = "document_symbols", display_name = "󰙅 Outline" },
+          },
+        },
+
+        -- the keys, for every tab
+        commands = {
+          -- l: open a file; on a folder, open it, then step into it
+          open_or_in = function(state)
+            local node = state.tree:get_node()
+            if not node then return end
+            if not expandable(node) then
+              state.commands.open(state)
+            elseif not node:is_expanded() then
+              state.commands.toggle_node(state)
+            elseif node:has_children() then
+              renderer.focus_node(state, node:get_child_ids()[1])
+            end
+          end,
+          -- h: close the folder you're on, or step out to the one you're in
+          close_or_out = function(state)
+            local node = state.tree:get_node()
+            if not node then return end
+            local parent = node:get_parent_id()
+            if expandable(node) and node:is_expanded() and parent then
+              state.commands.toggle_node(state)
+            elseif parent then
+              renderer.focus_node(state, parent)
+            end
+          end,
+          -- L: open a file but stay in the tree; on a folder, open everything in it
+          open_and_stay = function(state)
+            local node = state.tree:get_node()
+            if not node then return end
+            if expandable(node) then
+              state.commands.expand_all_subnodes(state)
+            else
+              local tree = state.winid
+              state.commands.open(state)
+              if vim.api.nvim_win_is_valid(tree) then vim.api.nvim_set_current_win(tree) end
+            end
+          end,
+          -- Y: copy the path, the way you pick
+          copy_path = function(state)
+            local node = state.tree:get_node()
+            local path = node and (node.path or node:get_id())
+            if type(path) ~= "string" or path == "" then return end
+            local ways = {
+              { "relative", vim.fn.fnamemodify(path, ":.") },
+              { "from home", vim.fn.fnamemodify(path, ":~") },
+              { "absolute", path },
+              { "name", vim.fn.fnamemodify(path, ":t") },
+            }
+            vim.ui.select(ways, {
+              prompt = "Copy path",
+              format_item = function(w) return w[1] .. "  " .. w[2] end,
+            }, function(w)
+              if not w then return end
+              vim.fn.setreg("+", w[2])
+              vim.notify("Copied " .. w[2])
+            end)
+          end,
+          -- O: open with the Mac's own app for it
+          system_open = function(state)
+            local node = state.tree:get_node()
+            if node and node.path then vim.ui.open(node.path) end
+          end,
+        },
+
+        window = {
+          position = "left",
+          width = 34,
+          mapping_options = { noremap = true, nowait = true },
+          mappings = {
+            ["<space>"] = "none", -- leave space to <leader>
+            ["l"] = "open_or_in",
+            ["h"] = "close_or_out",
+            ["L"] = "open_and_stay",
+            ["<right>"] = "open_or_in",
+            ["<left>"] = "close_or_out",
+            ["<cr>"] = "open",
+            ["<C-v>"] = "open_vsplit",
+            ["<C-x>"] = "open_split",
+            ["<C-t>"] = "open_tabnew",
+            ["P"] = { "toggle_preview", config = { use_float = true, use_image_nvim = true } },
+            ["Y"] = "copy_path",
+            ["O"] = "system_open",
+            ["<Tab>"] = "next_source",
+            ["<S-Tab>"] = "prev_source",
+          },
+        },
+
+        default_component_configs = {
+          indent = {
+            indent_size = 2,
+            padding = 1,
+            with_markers = true,
+            indent_marker = "│",
+            last_indent_marker = "╰",
+            with_expanders = true,
+            expander_collapsed = "\u{f460}", -- nerd font chevrons
+            expander_expanded = "\u{f47c}",
+            expander_highlight = "NeoTreeExpander",
+          },
+          icon = {
+            folder_closed = "\u{e5ff}",
+            folder_open = "\u{e5fe}",
+            folder_empty = "󰜌",
+            default = "󰈚",
+          },
+          modified = { symbol = "●" },
+          name = { trailing_slash = false, use_git_status_colors = true, highlight_opened_files = true },
+          git_status = {
+            symbols = {
+              added = "\u{f457}", modified = "\u{f459}", deleted = "\u{f458}", renamed = "\u{f45a}",
+              untracked = "\u{f128}", ignored = "\u{f474}", unstaged = "", staged = "\u{f046}", conflict = "\u{e727}",
+            },
+          },
+          diagnostics = {
+            symbols = { error = "\u{f057} ", warn = "\u{f071} ", info = "\u{f05a} ", hint = "󰌵 " },
+          },
+          file_size = { enabled = false },
+          type = { enabled = false },
+          last_modified = { enabled = false },
+          created = { enabled = false },
+        },
+
+        filesystem = {
+          components = {
+            -- the top line: the project's name, not its whole path
+            name = function(config, node, state)
+              local out = require("neo-tree.sources.filesystem.components").name(config, node, state)
+              if node:get_depth() == 1 and node.type == "directory" and node.path then
+                out.text = vim.fn.fnamemodify(node.path, ":t")
+              end
+              return out
+            end,
+          },
+          follow_current_file = { enabled = true, leave_dirs_open = false },
+          use_libuv_file_watcher = true,
+          hijack_netrw_behavior = "open_default",
+          filtered_items = {
+            hide_dotfiles = false,
+            hide_gitignored = true,
+            hide_by_name = { ".git" },
+            never_show = { ".DS_Store" },
+          },
+        },
+        document_symbols = { follow_cursor = true },
       })
     end,
   },
@@ -513,9 +727,9 @@ require("lazy").setup({
         float = { border = "rounded", source = true },
         signs = {
           text = {
-            [vim.diagnostic.severity.ERROR] = " ",
-            [vim.diagnostic.severity.WARN] = " ",
-            [vim.diagnostic.severity.INFO] = " ",
+            [vim.diagnostic.severity.ERROR] = "\u{f057} ",
+            [vim.diagnostic.severity.WARN] = "\u{f071} ",
+            [vim.diagnostic.severity.INFO] = "\u{f05a} ",
             [vim.diagnostic.severity.HINT] = "󰌵 ",
           },
         },
@@ -763,7 +977,11 @@ vim.keymap.set("n", "<leader>fp", function() builtin.find_files({ cwd = vim.fn.e
 vim.keymap.set("n", "<leader>fd", function() builtin.find_files({ cwd = vim.fn.expand("~/dotfiles") }) end, { desc = "Find dotfiles" })
 vim.keymap.set("n", "<leader>fw", function() builtin.find_files({ cwd = vim.fn.expand("~/Downloads") }) end, { desc = "Find downloads" })
 vim.keymap.set("n", "<leader>fD", function() builtin.find_files({ cwd = vim.fn.expand("~/Documents") }) end, { desc = "Find documents" })
-vim.keymap.set("n", "<leader>e",  ":Neotree toggle<CR>", { silent = true, desc = "File tree" })
+-- <leader>e: open the tree, or jump into it; in it, close it
+vim.keymap.set("n", "<leader>e", function()
+  vim.cmd(vim.bo.filetype == "neo-tree" and "Neotree close" or "Neotree focus last")
+end, { silent = true, desc = "File tree" })
+vim.keymap.set("n", "<leader>E", "<cmd>Neotree float reveal<CR>", { silent = true, desc = "File tree (float, this file)" })
 vim.keymap.set("n", "<leader>tt", ":ToggleTerm direction=float<CR>", { silent = true, desc = "Terminal" })
 
 -- ── Buffer switching (like ked's Tab/S-Tab) ────────────────────
