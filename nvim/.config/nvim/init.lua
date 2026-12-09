@@ -256,7 +256,7 @@ vim.cmd([[cnoreabbrev q! bdelete!]])
 vim.cmd([[cnoreabbrev wq w \| bdelete]])
 vim.keymap.set("n", "<leader>qq", "<cmd>qa<CR>", { silent = true, desc = "Quit all" })
 
-vim.cmd.colorscheme("eclipse-aurora")
+vim.cmd.colorscheme("chameleon")
 require("rainbow")
 
 
@@ -315,11 +315,14 @@ require("lazy").setup({
     config = function()
       local c = {
         bg     = "none",
-        fg     = "#E3F6F5",
-        dim    = "#5F8A8C",
-        accent = "#6FF2C2",
-        mid    = "#C08CFF",
+        fg     = "#DEE4F4",
+        dim    = "#818CA5",
+        accent = "#F0C68A",
+        mid    = "#E3A292",
       }
+      -- kshell rewrites `c` above when a theme is put on; the watcher at the
+      -- end of this file calls this again with the new colours.
+      _G.kshell_lualine = function(c)
       require("lualine").setup({
         options = {
           theme = {
@@ -335,6 +338,8 @@ require("lazy").setup({
           lualine_c = { { music.current } },
         },
       })
+      end
+      _G.kshell_lualine(c)
     end,
   },
 
@@ -1064,3 +1069,62 @@ vim.keymap.set("n", "<leader>ml", music.toggle_loop,   { desc = "Toggle loop" })
 
 -- ── Rainbow ──────────────────────────────────────────────────────
 vim.keymap.set("n", "<leader>ur", "<cmd>Rainbow<CR>", { desc = "Toggle rainbow hues" })
+
+
+-- ═══════════════════════════════════════════════════════════════════
+--  Following kshell's theme
+-- ═══════════════════════════════════════════════════════════════════
+-- Putting a theme on in kshell rewrites this file: the colorscheme line and
+-- the status line's colours. Watch it, and wear the new ones at once in every
+-- open neovim, rather than on the next start. (Chameleon's own colours, which
+-- change with the wallpaper, are followed by colors/chameleon.lua.)
+do
+  local file = vim.fn.resolve(vim.fn.stdpath("config") .. "/init.lua")
+  local dir = vim.fn.fnamemodify(file, ":h")
+
+  -- the colorscheme named here, and the status line's colours
+  local function read()
+    local ok, lines = pcall(vim.fn.readfile, file)
+    if not ok then return end
+    local scheme, palette, inside = nil, {}, false
+    for _, line in ipairs(lines) do
+      scheme = scheme or line:match('^vim%.cmd%.colorscheme%("([^"]+)"%)')
+      if not next(palette) and line:match("^%s*local c = {") then
+        inside = true
+      elseif inside then
+        if line:match("^%s*}") then
+          inside = false
+        else
+          local key, value = line:match('^%s*([%w_]+)%s*=%s*"([^"]*)"')
+          if key then palette[key] = value end
+        end
+      end
+    end
+    return scheme, palette
+  end
+
+  local worn = {}
+  local function follow()
+    local scheme, palette = read()
+    if scheme and scheme ~= vim.g.colors_name then
+      pcall(vim.cmd.colorscheme, scheme)
+    end
+    local key = palette and table.concat({ palette.fg or "", palette.dim or "", palette.accent or "", palette.mid or "" }, ",")
+    if key and key ~= worn.key and palette.accent and _G.kshell_lualine then
+      worn.key = key
+      pcall(_G.kshell_lualine, palette)
+    end
+  end
+
+  -- kshell replaces the file rather than writing into it, so the folder is
+  -- watched; a burst of events settles for a moment first
+  local settle = vim.uv.new_timer()
+  local watcher = vim.uv.new_fs_event()
+  if settle and watcher then
+    watcher:start(dir, {}, function(err, name)
+      if err or (name and name ~= "init.lua") then return end
+      settle:stop()
+      settle:start(150, 0, vim.schedule_wrap(follow))
+    end)
+  end
+end
