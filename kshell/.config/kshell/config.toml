@@ -195,6 +195,22 @@ opacity = 0.7
 blur    = 40
 
 [[theme_launcher.themes]]
+# Chameleon: no colours of its own. Put on, it reads the wallpaper on the
+# desktop — a still, a video, or lwp's shader — and builds everything from it:
+# kitty, neovim, Claude Code, tmux, the borders, kshell, ked, yt-tui, recall.
+# Change the wallpaper while wearing it (alt-w) and everything follows; `c` on
+# a card in the wallpaper deck puts that picture on and this with it. The
+# wallpaper itself is left as it is.
+name           = "Chameleon"
+from_wallpaper = true
+kitty          = "chameleon.conf"
+nvim           = "chameleon"
+claude         = "chameleon"
+effects        = "calm"
+opacity        = 0.62
+blur           = 24
+
+[[theme_launcher.themes]]
 # Iron Man holographic: arc-reactor cyan on near-black blue, gold readouts, red
 # for failures. The wallpaper is a Metal shader — no video file, drawn live.
 name           = "Stark"

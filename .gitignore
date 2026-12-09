@@ -8,3 +8,7 @@ hypr/.config/hypr/theme.lua
 hypr/.config/hypr/hyprpaper.conf
 # Compiled from the .frag beside them by quickshell/.config/quickshell/shaders/build.sh.
 *.qsb
+# Written by kshell's Chameleon theme from the wallpaper, each time it changes.
+kshell/.config/kshell/chameleon.json
+kitty/.config/kitty/chameleon.conf
+claude/.claude/themes/chameleon.json
