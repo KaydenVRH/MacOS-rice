@@ -136,6 +136,9 @@ on-mode-changed = []
 
      alt-t = 'exec-and-forget $HOME/.local/bin/kshell trigger theme_launcher_toggle'
 
+     # kshell's quick terminal: a real shell in a panel, kept while hidden.
+     alt-enter = 'exec-and-forget $HOME/.local/bin/kshell trigger terminal_toggle'
+
      # The bar's styles as a deck of cards: the bar tries each on as you browse.
      alt-shift-s = 'exec-and-forget $HOME/.local/bin/kshell trigger bar_style_toggle'
 
