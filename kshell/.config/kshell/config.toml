@@ -13,6 +13,7 @@ margin_x        = 0
 margin_y        = 0
 corner_radius   = 0
 shape           = "panel"      # bar | panel: cut the bar as one of the theme's panels
+style           = "plate"      # strip | plate | float | split | pills | notch | bare | dock (alt-shift-s)
 padding_x       = 12
 background      = "$background"    # from [theme] below
 blur            = true           # frosted-glass via NSVisualEffectView
@@ -31,14 +32,14 @@ icon_font_size  = 19
 # "$foreground", "$dim", "$mid", "$background" — resolved from [theme] below,
 # so the theme switcher only has to rewrite that section.
 [theme]
-name = "Eclipse Aurora"
-accent = "#6FF2C2"
-highlight = "#B7E6FF"
-foreground = "#E3F6F5"
-dim = "#5F8A8C"
-mid = "#C08CFF"
-background = "#03111AAA"
-effects = "eclipse"
+name = "Chameleon"
+accent = "#F0C68A"
+highlight = "#A5BDF2"
+foreground = "#DEE4F4"
+dim = "#818CA5"
+mid = "#E3A292"
+background = "#0C111FAA"
+effects = "calm"
 
 # Script launcher (trigger with `kshell trigger script_launcher_toggle`)
 [script_launcher]

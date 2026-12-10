@@ -133,6 +133,9 @@ on-mode-changed = []
 
      alt-t = 'exec-and-forget $HOME/.local/bin/kshell trigger theme_launcher_toggle'
 
+     # The bar's styles as a deck of cards: the bar tries each on as you browse.
+     alt-shift-s = 'exec-and-forget $HOME/.local/bin/kshell trigger bar_style_toggle'
+
      # Flip to Arcane Moonsteel (no pink or purple, macOS accent blue) and back.
      alt-shift-t = 'exec-and-forget $HOME/dotfiles/scripts/arcane-quiet.sh'
 
@@ -153,6 +156,9 @@ on-mode-changed = []
 
      # recall, the second memory: capture a note or reminder, see what's due.
      alt-m = 'exec-and-forget $HOME/.local/bin/kshell trigger recall_toggle'
+
+     # Learning progress (~/.local/share/kshell/panels/progress).
+     alt-i = 'exec-and-forget $HOME/.local/bin/kshell trigger panel_toggle progress'
 
      # The screen border (the bar's glass carried around the screen edge).
      alt-b = 'exec-and-forget $HOME/.local/bin/kshell trigger border_toggle'
