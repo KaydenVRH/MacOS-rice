@@ -151,8 +151,8 @@ on-mode-changed = []
      alt-ctrl-m = 'exec-and-forget $HOME/.local/bin/kshell trigger music_next'
      alt-ctrl-shift-m = 'exec-and-forget $HOME/.local/bin/kshell trigger music_previous'
 
-     # Hide or show the now-playing widget in the bar.
-     alt-p = 'exec-and-forget $HOME/.local/bin/kshell trigger widget_toggle now_playing'
+     # The now-playing widget: the song, the line being sung, hidden, and round.
+     alt-p = 'exec-and-forget $HOME/.local/bin/kshell trigger now_playing_cycle'
 
      # The browser (kbrowse), dropping in under the bar.
      alt-o = 'exec-and-forget $HOME/.local/bin/kshell trigger browser_toggle'
