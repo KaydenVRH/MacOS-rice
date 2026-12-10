@@ -52,6 +52,9 @@ default-root-container-orientation = 'auto'
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
+# kshell's focus border follows focus at once (between windows of one app too)
+on-focus-changed = ['exec-and-forget $HOME/.local/bin/kshell trigger window_focus_changed']
+
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
@@ -136,8 +139,8 @@ on-mode-changed = []
      # The bar's styles as a deck of cards: the bar tries each on as you browse.
      alt-shift-s = 'exec-and-forget $HOME/.local/bin/kshell trigger bar_style_toggle'
 
-     # Flip to Arcane Moonsteel (no pink or purple, macOS accent blue) and back.
-     alt-shift-t = 'exec-and-forget $HOME/dotfiles/scripts/arcane-quiet.sh'
+     # Chameleon again from the wallpaper on now (after changing it outside kshell).
+     alt-shift-t = 'exec-and-forget $HOME/.local/bin/kshell trigger theme_apply Chameleon'
 
      alt-a = 'exec-and-forget $HOME/.local/bin/kshell trigger music_launcher_toggle'
 
