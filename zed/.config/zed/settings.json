@@ -98,7 +98,10 @@
   // space a s (visual) = send selection to the thread.  Run /login in a
   // Claude thread once if it asks.
   "agent_servers": {
-    "claude-acp": { "type": "registry" },
+    "claude-acp": { "default_config_options": {
+                          "model": "opus"
+                    },
+                    "type": "registry" },
     "opencode": { "type": "registry" }
   },
   "agent": {
