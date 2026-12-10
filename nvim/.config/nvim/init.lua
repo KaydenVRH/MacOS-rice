@@ -316,9 +316,9 @@ require("lazy").setup({
       local c = {
         bg     = "none",
         fg     = "#DFE4F4",
-        dim    = "#848BA5",
-        accent = "#FF7D7C",
-        mid    = "#F08ED0",
+        dim    = "#838BA5",
+        accent = "#9DA5E7",
+        mid    = "#7DBDE4",
       }
       -- kshell rewrites `c` above when a theme is put on; the watcher at the
       -- end of this file calls this again with the new colours.
