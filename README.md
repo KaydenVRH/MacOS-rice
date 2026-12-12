@@ -54,7 +54,7 @@ includes `${KITTY_OS}.conf` (`macos.conf` or `linux.conf`) last.
 | Directory | Managed configuration |
 | --- | --- |
 | `aerospace/` | `~/.aerospace.toml` |
-| `claude/` | Claude Code: `CLAUDE.md`, the skills in `~/.claude/skills`, and the themes kshell switches between |
+| `claude/` | Claude Code: `CLAUDE.md` and the skills in `~/.claude/skills` |
 | `fastfetch/` | `~/.config/fastfetch/` |
 | `fontconfig/` | `~/.config/fontconfig/` (Linux) |
 | `ghostty/` | Ghostty's Application Support config |
@@ -67,6 +67,7 @@ includes `${KITTY_OS}.conf` (`macos.conf` or `linux.conf`) last.
 | `kshell/` | `~/.config/kshell/config.toml` |
 | `nvim/` | `~/.config/nvim/` |
 | `opencode/` | opencode's config and the kshell-notify plugin |
+| `programs/` | `~/programs/AGENTS.md`, the notes every project there shares |
 | `quickshell/` | `~/.config/quickshell/` (Linux) |
 | `tmux/` | `~/.config/tmux/` |
 | `zsh/` | `~/.zshrc`, `~/.zprofile`, `~/.zshenv` |
@@ -75,7 +76,7 @@ With GNU Stow installed, packages can be linked from this directory with:
 
 ```sh
 cd ~/dotfiles
-stow -t "$HOME" aerospace claude fastfetch ghostty git herdr karabiner ked kitty kshell nvim opencode tmux zsh
+stow -t "$HOME" aerospace claude fastfetch ghostty git herdr karabiner ked kitty kshell nvim opencode programs tmux zsh
 ```
 
 Not here on purpose: `~/.claude/settings.json` (kshell rewrites its theme, and
@@ -97,6 +98,29 @@ kshell writes files by replacing them, which would turn a stowed symlink into
 a plain file. That is why its config names the files it rewrites by their
 place in this repo (`~/dotfiles/kitty/.config/kitty/kitty.conf`, …) rather
 than by their linked path.
+
+What a theme changes stays out of git:
+
+- kitty and neovim take the theme from files kshell writes whole,
+  `kitty/.config/kitty/kshell-theme.conf` and `nvim/.config/nvim/kshell-theme.lua`
+  (`[theme_launcher] kitty_theme` and `nvim_theme`); `kitty.conf` includes
+  one and `init.lua` reads the other, and follows it in open editors. Both are
+  gitignored, so `kitty.conf` and `init.lua` change only when you edit them.
+- `config.toml`'s `[theme]` section is rewritten too, and many tools read it
+  there (yt-tui, ked, recall, the Linux side), so it stays — but a git clean
+  filter, `tools/kshell-theme-filter.py`, hands git the section as last
+  committed, and those rewrites never show up as changes. install.sh sets it
+  up; by hand it's
+  `git config filter.kshell-theme.clean 'tools/kshell-theme-filter.py %f'`.
+  To commit a `[theme]` change on purpose:
+  `KSHELL_THEME_COMMIT=1 git add kshell/.config/kshell/config.toml`.
+- The themes' own kitty, neovim and Claude Code files are kshell's (its
+  `themes/`, where its generators write them). They're not tracked here: on
+  this Mac they're links into the kshell checkout (its
+  `scripts/link-themes.sh`), on a fresh one `kshell setup` copies them in, and
+  on Arch install-arch.sh links them from a kshell clone. The kitty and neovim
+  themes still tracked here are the older ones of your own that kshell doesn't
+  ship.
 
 ## tmux
 

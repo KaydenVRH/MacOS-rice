@@ -178,11 +178,16 @@ separator = "|"
 
 # ─────────────────────────── theme switcher ────────────────────────
 # Trigger with `kshell trigger theme_launcher_toggle`.
-# Applying a theme rewrites kitty, neovim, this file, and the wallpaper.
+# Applying a theme writes kitty's and neovim's kshell-theme files, this file's
+# [theme], and the wallpaper.
 
 [theme_launcher]
 kitty_config = "~/dotfiles/kitty/.config/kitty/kitty.conf"
 nvim_init    = "~/dotfiles/nvim/.config/nvim/init.lua"
+# The theme goes into these instead of kitty.conf and init.lua, which stay as
+# written in git. Both are generated and gitignored.
+kitty_theme  = "~/.config/kitty/kshell-theme.conf"
+nvim_theme   = "~/.config/nvim/kshell-theme.lua"
 shell_config = "~/.config/kshell/config.toml"
 # Recolours tmux from the theme's palette.
 tmux_theme   = "~/dotfiles/scripts/tmux-theme.sh"

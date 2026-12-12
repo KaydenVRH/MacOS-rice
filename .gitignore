@@ -10,4 +10,65 @@ hypr/.config/hypr/hyprpaper.conf
 # Written by kshell's Chameleon theme from the wallpaper, each time it changes.
 kshell/.config/kshell/chameleon.json
 kitty/.config/kitty/chameleon.conf
-claude/.claude/themes/chameleon.json
+# Written by kshell's theme launcher ([theme_launcher] kitty_theme, nvim_theme).
+kitty/.config/kitty/kshell-theme.conf
+nvim/.config/nvim/kshell-theme.lua
+
+# kshell's own theme files, linked in from the kshell checkout by its
+# scripts/link-themes.sh (on a fresh Mac, `kshell setup` copies them). kshell
+# is where they are made and kept.
+kitty/.config/kitty/abyss.conf
+kitty/.config/kitty/arcane-bloodmoon.conf
+kitty/.config/kitty/arcane-moonsteel.conf
+kitty/.config/kitty/arcane-verdant.conf
+kitty/.config/kitty/arcane.conf
+kitty/.config/kitty/dusk.conf
+kitty/.config/kitty/eclipse-annular.conf
+kitty/.config/kitty/eclipse-aurora.conf
+kitty/.config/kitty/eclipse-binary.conf
+kitty/.config/kitty/eclipse-bloodmoon.conf
+kitty/.config/kitty/eclipse.conf
+kitty/.config/kitty/forge.conf
+kitty/.config/kitty/frost.conf
+kitty/.config/kitty/moss.conf
+kitty/.config/kitty/neon-violet.conf
+kitty/.config/kitty/neon.conf
+kitty/.config/kitty/obsidian.conf
+kitty/.config/kitty/paper.conf
+kitty/.config/kitty/phosphor-ultraviolet.conf
+kitty/.config/kitty/phosphor.conf
+kitty/.config/kitty/sakura.conf
+kitty/.config/kitty/solitude.conf
+kitty/.config/kitty/stark.conf
+kitty/.config/kitty/tempest-aurora.conf
+kitty/.config/kitty/tempest-firestorm.conf
+kitty/.config/kitty/tempest-supercell.conf
+kitty/.config/kitty/tempest.conf
+nvim/.config/nvim/colors/abyss.lua
+nvim/.config/nvim/colors/arcane-bloodmoon.lua
+nvim/.config/nvim/colors/arcane-moonsteel.lua
+nvim/.config/nvim/colors/arcane-verdant.lua
+nvim/.config/nvim/colors/arcane.lua
+nvim/.config/nvim/colors/chameleon.lua
+nvim/.config/nvim/colors/dusk.lua
+nvim/.config/nvim/colors/eclipse-annular.lua
+nvim/.config/nvim/colors/eclipse-aurora.lua
+nvim/.config/nvim/colors/eclipse-binary.lua
+nvim/.config/nvim/colors/eclipse-bloodmoon.lua
+nvim/.config/nvim/colors/eclipse.lua
+nvim/.config/nvim/colors/forge.lua
+nvim/.config/nvim/colors/frost.lua
+nvim/.config/nvim/colors/moss.lua
+nvim/.config/nvim/colors/neon-violet.lua
+nvim/.config/nvim/colors/neon.lua
+nvim/.config/nvim/colors/obsidian.lua
+nvim/.config/nvim/colors/paper.lua
+nvim/.config/nvim/colors/phosphor-ultraviolet.lua
+nvim/.config/nvim/colors/phosphor.lua
+nvim/.config/nvim/colors/sakura.lua
+nvim/.config/nvim/colors/solitude.lua
+nvim/.config/nvim/colors/stark.lua
+nvim/.config/nvim/colors/tempest-aurora.lua
+nvim/.config/nvim/colors/tempest-firestorm.lua
+nvim/.config/nvim/colors/tempest-supercell.lua
+nvim/.config/nvim/colors/tempest.lua

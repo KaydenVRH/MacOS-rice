@@ -12,7 +12,7 @@ set -euo pipefail
 REPO="https://github.com/KaydenVRH/MacOS-rice.git"
 # The configs refer to ~/dotfiles (scripts, wallpapers), so that is where it goes.
 DOTFILES="$HOME/dotfiles"
-PACKAGES=(aerospace claude fastfetch ghostty git herdr karabiner ked kitty kshell nvim opencode tmux zsh)
+PACKAGES=(aerospace claude fastfetch ghostty git herdr karabiner ked kitty kshell nvim opencode programs tmux zsh)
 THEME="${THEME:-Chameleon}"
 
 say() { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$1"; }
@@ -67,6 +67,10 @@ else
   git clone --depth 1 "$REPO" "$DOTFILES"
   ok "cloned into $DOTFILES"
 fi
+
+# config.toml's [theme] changes with every theme and wallpaper; this filter
+# keeps those rewrites out of git's diffs (tools/kshell-theme-filter.py).
+git -C "$DOTFILES" config filter.kshell-theme.clean 'tools/kshell-theme-filter.py %f'
 
 say "Wallpapers"
 # Their own private repo; the kshell config looks for them here. Without

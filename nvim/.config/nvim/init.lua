@@ -256,7 +256,23 @@ vim.cmd([[cnoreabbrev q! bdelete!]])
 vim.cmd([[cnoreabbrev wq w \| bdelete]])
 vim.keymap.set("n", "<leader>qq", "<cmd>qa<CR>", { silent = true, desc = "Quit all" })
 
-vim.cmd.colorscheme("chameleon")
+-- kshell's theme: the colorscheme and the status line's colours, from the file
+-- kshell writes when a theme goes on ([theme_launcher] nvim_theme), so this
+-- file is never rewritten. kshell-theme.lua isn't in git: until kshell has
+-- written it, Chameleon and the colours below.
+_G.kshell_theme = function()
+  local ok, t = pcall(dofile, vim.fn.stdpath("config") .. "/kshell-theme.lua")
+  t = (ok and type(t) == "table") and t or {}
+  local p = type(t.palette) == "table" and t.palette or {}
+  return t.colorscheme or "chameleon", {
+    bg     = "none",
+    fg     = p.fg or "#E0E4F4",
+    dim    = p.dim or "#858AA5",
+    accent = p.accent or "#96A2FF",
+    mid    = p.mid or "#47C1FF",
+  }
+end
+if not pcall(vim.cmd.colorscheme, (_G.kshell_theme())) then vim.cmd.colorscheme("chameleon") end
 require("rainbow")
 
 
@@ -313,15 +329,9 @@ require("lazy").setup({
     "nvim-lualine/lualine.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
-      local c = {
-        bg     = "none",
-        fg     = "#E0E4F4",
-        dim    = "#858AA5",
-        accent = "#96A2FF",
-        mid    = "#47C1FF",
-      }
-      -- kshell rewrites `c` above when a theme is put on; the watcher at the
-      -- end of this file calls this again with the new colours.
+      local _, c = _G.kshell_theme()
+      -- the watcher at the end of this file calls this again with a new
+      -- theme's colours.
       _G.kshell_lualine = function(c)
       require("lualine").setup({
         options = {
@@ -978,7 +988,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
 -- ── General ─────────────────────────────────────────────────────
 local builtin = require("telescope.builtin")
 vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Find files (cwd)" })
-vim.keymap.set("n", "<leader>fp", function() builtin.find_files({ cwd = vim.fn.expand("~/programs/projects") }) end, { desc = "Find projects" })
+vim.keymap.set("n", "<leader>fp", function() builtin.find_files({ cwd = vim.fn.expand("~/programs") }) end, { desc = "Find projects" })
 vim.keymap.set("n", "<leader>fd", function() builtin.find_files({ cwd = vim.fn.expand("~/dotfiles") }) end, { desc = "Find dotfiles" })
 vim.keymap.set("n", "<leader>fw", function() builtin.find_files({ cwd = vim.fn.expand("~/Downloads") }) end, { desc = "Find downloads" })
 vim.keymap.set("n", "<leader>fD", function() builtin.find_files({ cwd = vim.fn.expand("~/Documents") }) end, { desc = "Find documents" })
@@ -1074,34 +1084,13 @@ vim.keymap.set("n", "<leader>ur", "<cmd>Rainbow<CR>", { desc = "Toggle rainbow h
 -- ═══════════════════════════════════════════════════════════════════
 --  Following kshell's theme
 -- ═══════════════════════════════════════════════════════════════════
--- Putting a theme on in kshell rewrites this file: the colorscheme line and
--- the status line's colours. Watch it, and wear the new ones at once in every
--- open neovim, rather than on the next start. (Chameleon's own colours, which
--- change with the wallpaper, are followed by colors/chameleon.lua.)
+-- Putting a theme on in kshell rewrites kshell-theme.lua (see the top of this
+-- file). Watch it, and wear the new colorscheme and status line at once in
+-- every open neovim, rather than on the next start. (Chameleon's own colours,
+-- which change with the wallpaper, are followed by colors/chameleon.lua.)
 do
-  local file = vim.fn.resolve(vim.fn.stdpath("config") .. "/init.lua")
-  local dir = vim.fn.fnamemodify(file, ":h")
-
-  -- the colorscheme named here, and the status line's colours
-  local function read()
-    local ok, lines = pcall(vim.fn.readfile, file)
-    if not ok then return end
-    local scheme, palette, inside = nil, {}, false
-    for _, line in ipairs(lines) do
-      scheme = scheme or line:match('^vim%.cmd%.colorscheme%("([^"]+)"%)')
-      if not next(palette) and line:match("^%s*local c = {") then
-        inside = true
-      elseif inside then
-        if line:match("^%s*}") then
-          inside = false
-        else
-          local key, value = line:match('^%s*([%w_]+)%s*=%s*"([^"]*)"')
-          if key then palette[key] = value end
-        end
-      end
-    end
-    return scheme, palette
-  end
+  local dir = vim.fn.resolve(vim.fn.stdpath("config"))
+  local read = _G.kshell_theme
 
   local worn = {}
   local function follow()
@@ -1122,7 +1111,7 @@ do
   local watcher = vim.uv.new_fs_event()
   if settle and watcher then
     watcher:start(dir, {}, function(err, name)
-      if err or (name and name ~= "init.lua") then return end
+      if err or (name and name ~= "kshell-theme.lua") then return end
       settle:stop()
       settle:start(150, 0, vim.schedule_wrap(follow))
     end)

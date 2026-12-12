@@ -98,12 +98,29 @@ for package in "${PACKAGES[@]}"; do
   ok "$package"
 done
 [[ -d "$backup" ]] && echo "  Replaced files are in $backup"
+
+# The themes' kitty, neovim and Claude files are kshell's, and the wallpapers
+# their own repo; both private until release, so this needs your GitHub login
+# (gh auth login) and is skipped without it. kshell doesn't run here: its
+# checkout is only where the theme files come from.
+mkdir -p "$HOME/programs" "$HOME/.claude/themes"
+for repo in kshell wallpapers; do
+  if [[ -d "$HOME/programs/$repo/.git" ]]; then
+    git -C "$HOME/programs/$repo" pull --ff-only --quiet || true
+  elif ! GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 "https://github.com/KaydenVRH/$repo.git" "$HOME/programs/$repo" 2>/dev/null; then
+    warn "$repo: no access to KaydenVRH/$repo yet (gh auth login, then run this again)"
+  fi
+done
+if [[ -x "$HOME/programs/kshell/scripts/link-themes.sh" ]]; then
+  "$HOME/programs/kshell/scripts/link-themes.sh" >/dev/null
+  ok "theme files (linked from ~/programs/kshell)"
+fi
 # Qt's ShaderEffect only takes compiled shaders.
 "$DOTFILES/quickshell/.config/quickshell/shaders/build.sh" >/dev/null
 ok "live wallpaper shaders"
 
 say "Theme"
-"$DOTFILES/scripts/linux-theme.sh" "${THEME:-Chameleon}"
+"$DOTFILES/scripts/linux-theme.sh" "${THEME:-Eclipse}"
 
 say "Done"
 cat <<EOF

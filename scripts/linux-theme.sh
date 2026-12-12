@@ -7,11 +7,12 @@
 #   linux-theme.sh --list     the names
 #
 # The themes are kshell's own: the [[theme_launcher.themes]] in
-# ~/.config/kshell/config.toml. Putting one on rewrites the same lines kshell
-# does — the [theme] section (which yt-tui follows), kitty's theme include and
-# opacity, neovim's colorscheme and lualine palette, Claude Code's theme, tmux
-# through tmux-theme.sh — and, for Hyprland, writes ~/.config/hypr/theme.lua
-# (the border colours and blur) and hyprpaper.conf (the wallpaper).
+# ~/.config/kshell/config.toml and themes-archive.toml beside it. Putting one on writes what kshell does — the
+# [theme] section (which yt-tui follows), kitty's and neovim's kshell-theme
+# files (the include and glass; the colorscheme and status line), Claude
+# Code's theme, tmux through tmux-theme.sh — and, for Hyprland,
+# ~/.config/hypr/theme.lua (the border colours and blur) and hyprpaper.conf
+# (the wallpaper).
 #
 # Not yet: live wallpapers (lwp's shaders and videos).
 
@@ -19,14 +20,21 @@ set -euo pipefail
 
 DOTFILES="${DOTFILES:-$HOME/dotfiles}"
 KSHELL_CONF="$HOME/.config/kshell/config.toml"
-KITTY_CONF="$HOME/.config/kitty/kitty.conf"
-NVIM_INIT="$HOME/.config/nvim/init.lua"
+# kshell doesn't run here, so Chameleon (colours read off the desktop by
+# kshell) can't either: the archived themes, which kshell itself doesn't read,
+# are this side's list too.
+KSHELL_ARCHIVE="$HOME/.config/kshell/themes-archive.toml"
+KITTY_DIR="$HOME/.config/kitty"
+NVIM_DIR="$HOME/.config/nvim"
 CLAUDE_SETTINGS="$HOME/.claude/settings.json"
 HYPR="$HOME/.config/hypr"
 
 # Every theme, one per line, as tab-separated key=value pairs.
 themes() {
+  local files=("$KSHELL_CONF")
+  [[ -f $KSHELL_ARCHIVE ]] && files+=("$KSHELL_ARCHIVE")
   awk '
+    FNR == 1 { if (t != "") print t; t = ""; inside = 0 }
     /^\[\[theme_launcher\.themes\]\]/ { if (t != "") print t; t = ""; inside = 1; next }
     /^\[/ { if (t != "") print t; t = ""; inside = 0; next }
     inside && /^[a-z_]+[ \t]*=/ {
@@ -36,7 +44,7 @@ themes() {
       t = t (t == "" ? "" : "\t") key "=" val
     }
     END { if (t != "") print t }
-  ' "$KSHELL_CONF"
+  ' "${files[@]}"
 }
 
 names() { themes | tr '\t' '\n' | sed -n 's/^name=//p'; }
@@ -79,29 +87,34 @@ if [[ -f $KSHELL_CONF ]]; then
   done_ "kshell [theme] (yt-tui follows it)"
 fi
 
-# kitty: the include inside the theme block, and the theme's opacity.
-if [[ -f $KITTY_CONF && -n $(get kitty) ]]; then
-  awk -v inc="include $(get kitty)" -v opacity="$(get opacity)" '
-    /BEGIN_KITTY_THEME/ { inblock = 1 }
-    /END_KITTY_THEME/ { inblock = 0 }
-    inblock && /^[ \t]*include / { print inc; next }
-    opacity != "" && /^background_opacity / { print "background_opacity " opacity; next }
-    { print }
-  ' "$KITTY_CONF" > "$KITTY_CONF.tmp" && cat "$KITTY_CONF.tmp" > "$KITTY_CONF" && rm "$KITTY_CONF.tmp"
+# kitty: the theme's include and glass, in the file kitty.conf includes
+# (kshell writes the same one, [theme_launcher] kitty_theme).
+if [[ -d $KITTY_DIR && -n $(get kitty) ]]; then
+  {
+    echo "# Written by scripts/linux-theme.sh for $(get name); not tracked."
+    echo "include $(get kitty)"
+    [[ -n $(get opacity) ]] && echo "background_opacity $(get opacity)"
+    [[ -n $(get blur) ]] && echo "background_blur $(get blur)"
+  } > "$KITTY_DIR/kshell-theme.conf"
   pkill -USR1 -x kitty 2>/dev/null || true
   done_ "kitty"
 fi
 
-# neovim: the colorscheme line and the lualine palette's fg/dim/accent/mid.
-if [[ -f $NVIM_INIT && -n $(get nvim) ]]; then
-  sed -i -E \
-    -e "s/^vim\.cmd\.colorscheme\(.*\)$/vim.cmd.colorscheme(\"$(get nvim)\")/" \
-    -e "s/^([[:space:]]*fg[[:space:]]*=[[:space:]]*)\"#[0-9A-Fa-f]+\"/\1\"$(get foreground)\"/" \
-    -e "s/^([[:space:]]*dim[[:space:]]*=[[:space:]]*)\"#[0-9A-Fa-f]+\"/\1\"$(get dim)\"/" \
-    -e "s/^([[:space:]]*accent[[:space:]]*=[[:space:]]*)\"#[0-9A-Fa-f]+\"/\1\"$(get accent)\"/" \
-    -e "s/^([[:space:]]*mid[[:space:]]*=[[:space:]]*)\"#[0-9A-Fa-f]+\"/\1\"$(get mid)\"/" \
-    "$NVIM_INIT"
-  done_ "neovim (new sessions)"
+# neovim: the colorscheme and the status line's palette, in the module
+# init.lua reads and open editors follow ([theme_launcher] nvim_theme).
+if [[ -d $NVIM_DIR && -n $(get nvim) ]]; then
+  {
+    echo "-- Written by scripts/linux-theme.sh for $(get name); not tracked."
+    echo "return {"
+    echo "  colorscheme = \"$(get nvim)\","
+    echo "  palette = {"
+    for pair in fg:foreground dim:dim accent:accent mid:mid; do
+      [[ -n $(get ${pair#*:}) ]] && echo "    ${pair%%:*} = \"$(get ${pair#*:})\","
+    done
+    echo "  },"
+    echo "}"
+  } > "$NVIM_DIR/kshell-theme.lua"
+  done_ "neovim"
 fi
 
 # Claude Code: the theme's own custom theme, or auto.
