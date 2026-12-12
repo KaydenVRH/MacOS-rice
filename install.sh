@@ -5,15 +5,15 @@
 #
 # Homebrew, the packages in the Brewfile, the configs linked into place with
 # Stow (anything already there is moved to ~/.dotfiles-backup first), then
-# kshell's setup and the Eclipse theme. Safe to run again: each step skips
+# kshell's setup and the Chameleon theme. Safe to run again: each step skips
 # what is already done.
 set -euo pipefail
 
 REPO="https://github.com/KaydenVRH/MacOS-rice.git"
 # The configs refer to ~/dotfiles (scripts, wallpapers), so that is where it goes.
 DOTFILES="$HOME/dotfiles"
-PACKAGES=(aerospace claude fastfetch ghostty herdr kitty kshell nvim tmux zed emacs)
-THEME="${THEME:-Eclipse}"
+PACKAGES=(aerospace claude fastfetch ghostty herdr kitty kshell nvim tmux)
+THEME="${THEME:-Chameleon}"
 
 say() { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$1"; }
 ok() { printf '  \033[36m✓\033[0m %s\n' "$1"; }
@@ -71,9 +71,8 @@ fi
 say "Packages"
 # Homebrew 7 asks third-party taps to be trusted; trust just what's used.
 if brew help trust >/dev/null 2>&1; then
-  for tap in nikitabobko/tap felixkratz/formulae kaydenvrh/tap d12frosted/emacs-plus; do brew tap "$tap" >/dev/null; done
+  for tap in nikitabobko/tap felixkratz/formulae kaydenvrh/tap; do brew tap "$tap" >/dev/null; done
   brew trust --cask nikitabobko/tap/aerospace >/dev/null 2>&1 || true
-  brew trust --formula d12frosted/emacs-plus/emacs-plus >/dev/null 2>&1 || true
   brew trust --formula felixkratz/formulae/borders kaydenvrh/tap/kshell kaydenvrh/tap/lwp kaydenvrh/tap/yt-tui \
     >/dev/null 2>&1 || true
 fi

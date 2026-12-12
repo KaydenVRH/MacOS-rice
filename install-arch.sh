@@ -103,7 +103,7 @@ done
 ok "live wallpaper shaders"
 
 say "Theme"
-"$DOTFILES/scripts/linux-theme.sh" "${THEME:-Eclipse}"
+"$DOTFILES/scripts/linux-theme.sh" "${THEME:-Chameleon}"
 
 say "Done"
 cat <<EOF

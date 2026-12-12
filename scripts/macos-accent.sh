@@ -7,7 +7,7 @@
 # it best (the table below; a theme it doesn't name gets the nearest by hue).
 # The text-selection highlight can be any colour: it gets the theme's own
 # accent, softened toward white the way macOS's built-in highlights are.
-# tmux-theme.sh runs this on every theme switch, kshell's and theme-switch.sh's.
+# tmux-theme.sh runs this on every kshell theme switch.
 
 set -euo pipefail
 
