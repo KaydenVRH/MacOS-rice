@@ -33,12 +33,12 @@ icon_font_size  = 19
 # so the theme switcher only has to rewrite that section.
 [theme]
 name = "Chameleon"
-accent = "#F08D6A"
-highlight = "#D7B982"
-foreground = "#DCE9DC"
-dim = "#7E937D"
-mid = "#F094B4"
-background = "#0E130EAA"
+accent = "#96A2FF"
+highlight = "#EC9CF1"
+foreground = "#E0E4F4"
+dim = "#858AA5"
+mid = "#47C1FF"
+background = "#0D0F24AA"
 effects = "calm"
 
 # Script launcher (trigger with `kshell trigger script_launcher_toggle`)
@@ -197,7 +197,8 @@ blur    = 40
 [[theme_launcher.themes]]
 # Chameleon: no colours of its own. Put on, it reads the wallpaper on the
 # desktop — a still, a video, or lwp's shader — and builds everything from it:
-# kitty, neovim, Claude Code, tmux, the borders, kshell, ked, yt-tui, recall.
+# kitty, neovim, Claude Code, tmux, the borders, kshell, ked, yt-tui, recall,
+# Vesktop (live) and Helium (on its next start).
 # Change the wallpaper while wearing it (alt-w) and everything follows; `c` on
 # a card in the wallpaper deck puts that picture on and this with it. The
 # wallpaper itself is left as it is.
