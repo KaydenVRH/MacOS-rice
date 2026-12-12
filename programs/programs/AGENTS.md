@@ -1,10 +1,9 @@
 # Working in ~/programs
 
 Every folder here is its own project, and most are their own git repo
-(github.com/KaydenVRH/<name>): kshell, lwp, yt-tui, recall, netsight,
+(github.com/KaydenVRH/<name>): kshell, ked, lwp, yt-tui, recall, netsight,
 homebrew-tap, fleet, FlickLock, skyfish, wallpapers, vox, portfolio, and
-`projects` (KaydenVRH/Projects: ked, its prebuilt binaries, and the old Python
-lwp). Commit and push inside the repo you changed. A project's own notes
+`projects` (KaydenVRH/Projects: now only the old Python lwp). Commit and push inside the repo you changed. A project's own notes
 (README, CLAUDE.md, AGENTS.md) come first.
 
 This file lives in ~/dotfiles (programs/programs/AGENTS.md), linked here by
