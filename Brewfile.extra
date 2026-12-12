@@ -1,0 +1,132 @@
+# The rest of what this Mac has installed, beyond the setup in Brewfile.
+# install.sh doesn't run this; pick from it, or take all of it with
+#   brew bundle --file ~/dotfiles/Brewfile.extra
+# Last synced with `brew bundle dump` on 2026-12-12. Left out on purpose:
+# zed and emacs (dropped), sketchybar and yabai (kshell and AeroSpace took
+# over), macchina and hyfetch (fastfetch).
+
+tap "acsandmann/tap"
+tap "anomalyco/tap"
+tap "netbirdio/tap"
+tap "omacom/mac"
+tap "playcover/playcover", "https://github.com/PlayCover/homebrew-playcover"
+tap "sidneys/homebrew"
+tap "sikarugir-app/sikarugir", "https://github.com/Sikarugir-App/homebrew-sikarugir"
+tap "thusvill/livewallpaper"
+
+# Development
+brew "go"
+brew "rustup"
+brew "zig"
+brew "node"
+brew "lua"
+brew "lua-language-server"
+brew "cmake"
+brew "make"
+brew "xcodegen"
+brew "pipx"
+brew "python-tk@3.14"
+brew "git-filter-repo"
+brew "gitleaks"
+cask "claude-code"
+brew "anomalyco/tap/opencode-v2"
+brew "gemini-cli"
+cask "supacode"
+
+# GNU tools, for scripts written for Linux
+brew "coreutils"
+brew "gnu-sed"
+brew "gnu-tar"
+brew "grep"
+
+# Terminal tools and other shells and terminals
+brew "btop"
+brew "htop"
+brew "yazi"
+brew "glow"
+brew "chafa"
+brew "timg"
+brew "imagemagick"
+brew "gifsicle"
+brew "pngpaste"
+brew "aria2"
+brew "espeak-ng"
+brew "libvterm"
+brew "zellij"
+brew "tuios"
+brew "ratty"
+brew "helix"
+brew "fish"
+brew "xonsh"
+cask "alacritty"
+cask "wezterm"
+
+# Music and video
+brew "cava"
+brew "musikcube"
+brew "ncspot"
+brew "spotify_player"
+brew "spicetify-cli"
+brew "yewtube"
+
+# Containers, VMs and Windows images (fleet's test VM runs in UTM)
+brew "colima"
+brew "docker"
+brew "docker-compose"
+cask "docker-desktop"
+brew "qemu"
+brew "virt-manager"
+cask "utm"
+brew "wimlib"
+brew "cabextract"
+brew "cdrtools"
+brew "sidneys/homebrew/chntpw"
+
+# Network and security
+brew "tailscale"
+cask "tailscale-app"
+brew "netbird"
+cask "netbirdio/tap/netbird-ui"
+brew "wireshark"
+cask "wireshark-app"
+brew "gnupg"
+brew "pass"
+cask "rustdesk"
+
+# Desktop apps
+cask "alfred"
+cask "betterdisplay"
+cask "hammerspoon"
+cask "hiddenbar"
+cask "stats"
+cask "thusvill/livewallpaper/livewallpaper"
+cask "wallspace"
+brew "acsandmann/tap/rift"
+
+# Browsers
+cask "firefox"
+cask "librewolf"
+cask "duckduckgo"
+cask "qutebrowser"
+
+# More fonts
+cask "font-blex-mono-nerd-font"
+cask "font-caskaydia-cove-nerd-font"
+cask "font-commit-mono-nerd-font"
+cask "font-iosevka-nerd-font"
+cask "font-roboto-mono-nerd-font"
+cask "font-terminess-ttf-nerd-font"
+
+# Making things, and games
+cask "openscad@snapshot"
+cask "prismlauncher"
+cask "steam"
+cask "playcover/playcover/playcover-nightly"
+cask "sikarugir-app/sikarugir/sikarugir"
+cask "omacom/mac/omarchy"
+
+# Toys
+brew "asciiquarium"
+brew "cbonsai"
+brew "cmatrix"
+brew "figlet"

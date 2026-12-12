@@ -1,9 +1,12 @@
 # macOS dotfiles
 
-Personal macOS configuration, themes, scripts, and wallpaper assets. The app
-directories are arranged as GNU Stow packages where practical; the files in
-`scripts/`, `wallpapers/`, and `live-wallpapers/` are shared assets referenced
-by the configs.
+Personal macOS configuration, themes, scripts, and wallpaper assets. Each app
+directory is a GNU Stow package; `scripts/`, `wallpapers/`, and
+`live-wallpapers/` are shared assets the configs refer to at `~/dotfiles`.
+
+The rule for what lives here: personal settings and this machine's glue. A
+project's own code, and anything it generates, lives in that project's repo —
+kshell, ked, lwp, yt-tui and recall are each their own.
 
 ## Install
 
@@ -16,10 +19,13 @@ curl -fsSL https://raw.githubusercontent.com/KaydenVRH/MacOS-rice/main/install.s
 `install.sh` installs the Command Line Tools and Homebrew if they're missing,
 clones this repo to `~/dotfiles`, installs everything in the
 [`Brewfile`](Brewfile) (AeroSpace, kshell, lwp, borders, kitty, Ghostty, the
-fonts, neovim, tmux, yt-tui and the media tools), links the configs into place
-with Stow — files already there are moved to `~/.dotfiles-backup/<date>/`
-first — runs `kshell setup`, and puts on the Eclipse theme (`THEME=Neon` picks
-another). It is safe to run again.
+fonts, the shell and terminal tools, yt-tui and the media tools), links the
+configs into place with Stow — files already there are moved to
+`~/.dotfiles-backup/<date>/` first — runs `kshell setup`, and puts on the
+Chameleon theme (`THEME=<name>` picks another). It is safe to run again.
+
+The rest of what this Mac has installed is in
+[`Brewfile.extra`](Brewfile.extra); install.sh leaves it alone.
 
 kshell, lwp and yt-tui come from [KaydenVRH/homebrew-tap](https://github.com/KaydenVRH/homebrew-tap)
 and can be installed on their own: `brew install kaydenvrh/tap/kshell`.
@@ -31,42 +37,50 @@ explains what each piece does and how they talk to each other.
 The same one-liner works on Arch: `install.sh` sees Linux, clones the repo and
 hands over to [`install-arch.sh`](install-arch.sh), which installs
 [`arch-packages.txt`](arch-packages.txt) (paru for the AUR), the NVIDIA and
-ASUS laptop tools when it finds that hardware, builds yt-tui, and stows the
-packages both systems share: `claude fastfetch kitty kshell nvim tmux`. kshell
+ASUS laptop tools when it finds that hardware, builds yt-tui, and stows
+`claude fastfetch fontconfig hypr kitty kshell nvim quickshell tmux`. kshell
 doesn't run there; its config comes along because its theme list and active
-`[theme]` are what the Linux side reads too.
+`[theme]` are what `scripts/linux-theme.sh`, Hyprland and the Quickshell bar
+read.
 
 Settings that differ live in per-OS files next to the shared one — kitty
 includes `${KITTY_OS}.conf` (`macos.conf` or `linux.conf`) last.
-
-Still to come: the Hyprland config, the Linux theme switcher, and a Quickshell
-shell in place of kshell.
 
 ## Packages
 
 | Directory | Managed configuration |
 | --- | --- |
 | `aerospace/` | `~/.aerospace.toml` |
-| `claude/` | Claude Code themes, one per kshell theme |
+| `claude/` | Claude Code: `CLAUDE.md`, the skills in `~/.claude/skills`, and the themes kshell switches between |
 | `fastfetch/` | `~/.config/fastfetch/` |
+| `fontconfig/` | `~/.config/fontconfig/` (Linux) |
 | `ghostty/` | Ghostty's Application Support config |
+| `git/` | `~/.gitconfig`, `~/.config/git/ignore` |
 | `herdr/` | `~/.config/herdr/config.toml` |
+| `hypr/` | `~/.config/hypr/` (Linux) |
+| `karabiner/` | `~/.config/karabiner/` (the whole folder: Karabiner replaces `karabiner.json` when it saves) |
+| `ked/` | `~/.config/ked/config.toml` |
 | `kitty/` | `~/.config/kitty/` |
 | `kshell/` | `~/.config/kshell/config.toml` |
 | `nvim/` | `~/.config/nvim/` |
-| `sketchybar/` | `~/.config/sketchybar/` (the old bar, before kshell; not installed by default) |
+| `opencode/` | opencode's config and the kshell-notify plugin |
+| `quickshell/` | `~/.config/quickshell/` (Linux) |
 | `tmux/` | `~/.config/tmux/` |
+| `zsh/` | `~/.zshrc`, `~/.zprofile`, `~/.zshenv` |
 
 With GNU Stow installed, packages can be linked from this directory with:
 
 ```sh
 cd ~/dotfiles
-stow -t "$HOME" aerospace claude fastfetch ghostty herdr kitty kshell nvim tmux
+stow -t "$HOME" aerospace claude fastfetch ghostty git herdr karabiner ked kitty kshell nvim opencode tmux zsh
 ```
 
-This repo assumes shared assets remain at `~/dotfiles`, as referenced by some
-theme and launcher configs. Review the package list before stowing on another
-machine, since these settings are tailored to this macOS setup.
+Not here on purpose: `~/.claude/settings.json` (kshell rewrites its theme, and
+it holds machine-specific notes), the borders config (kshell writes it from the
+theme), and the LaunchAgents (each project installs its own).
+
+Retired packages — zed, emacs, sketchybar and the old `misc/lost-and-found`
+backups — are kept at the tag `archive/pre-cleanup`.
 
 ## kshell
 
@@ -75,6 +89,11 @@ The personal kshell config is versioned at
 itself is [its own project](https://github.com/KaydenVRH/kshell), installed
 from the tap; this repo only owns its configuration. `kshell doctor` checks
 everything it depends on.
+
+kshell writes files by replacing them, which would turn a stowed symlink into
+a plain file. That is why its config names the files it rewrites by their
+place in this repo (`~/dotfiles/kitty/.config/kitty/kitty.conf`, …) rather
+than by their linked path.
 
 ## tmux
 
@@ -87,13 +106,5 @@ runs the same script picker inside a tmux popup.
 
 Colours are not stored in `tmux.conf`. `scripts/tmux-theme.sh` writes
 `theme.conf` from the active kshell theme's palette and reloads a running
-server, and both switchers call it — `kshell theme <name>` from the app and
-`scripts/theme-switch.sh <name>` from a shell. `theme.conf` is generated, so it
-is gitignored; delete it and tmux falls back to its own colours.
-
-## Preserved items
-
-`misc/lost-and-found/` contains old backups, cache data, a loose image, and
-files that were removed from the active layout. They are kept for reference,
-not used by the current configuration. The tmux plugin backups remain recorded
-as submodules there; initialize them only if you need their archived contents.
+server; `kshell theme <name>` calls it. `theme.conf` is generated, so it is
+gitignored; delete it and tmux falls back to its own colours.
