@@ -53,7 +53,7 @@ align    = "leading"            # leading | center | trailing
 
 # Wallpaper launcher (trigger with `kshell trigger wallpaper_launcher_toggle`)
 [wallpaper_launcher]
-directories = ["~/dotfiles/wallpapers", "~/wallpapers", "~/dotfiles/live-wallpapers"]
+directories = ["~/programs/wallpapers/stills", "~/wallpapers", "~/programs/wallpapers/live"]
 
 [workspaces]
 duration = 0.18               # seconds for a window to settle (default 0.42)

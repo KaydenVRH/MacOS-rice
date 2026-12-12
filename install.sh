@@ -68,6 +68,21 @@ else
   ok "cloned into $DOTFILES"
 fi
 
+say "Wallpapers"
+# Their own private repo; the kshell config looks for them here. Without
+# access (a fresh Mac before `gh auth login`) this is skipped: run it again
+# later, or clone it by hand.
+WALLPAPERS="$HOME/programs/wallpapers"
+if [[ -d "$WALLPAPERS/.git" ]]; then
+  git -C "$WALLPAPERS" pull --ff-only --quiet || true
+  ok "$WALLPAPERS (updated)"
+elif mkdir -p "$(dirname "$WALLPAPERS")" &&
+  GIT_TERMINAL_PROMPT=0 git clone --quiet https://github.com/KaydenVRH/wallpapers.git "$WALLPAPERS" 2>/dev/null; then
+  ok "cloned into $WALLPAPERS"
+else
+  echo "  Skipped: no access to KaydenVRH/wallpapers yet (gh auth login, then run this again)."
+fi
+
 say "Packages"
 # Homebrew 7 asks third-party taps to be trusted; trust just what's used.
 if brew help trust >/dev/null 2>&1; then

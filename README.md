@@ -1,8 +1,10 @@
 # macOS dotfiles
 
-Personal macOS configuration, themes, scripts, and wallpaper assets. Each app
-directory is a GNU Stow package; `scripts/`, `wallpapers/`, and
-`live-wallpapers/` are shared assets the configs refer to at `~/dotfiles`.
+Personal macOS configuration, themes and scripts. Each app directory is a GNU
+Stow package; `scripts/` holds shared scripts the configs refer to at
+`~/dotfiles/scripts`. The wallpapers are their own (private) repo,
+[KaydenVRH/wallpapers](https://github.com/KaydenVRH/wallpapers), checked out at
+`~/programs/wallpapers`.
 
 The rule for what lives here: personal settings and this machine's glue. A
 project's own code, and anything it generates, lives in that project's repo —
@@ -17,7 +19,8 @@ curl -fsSL https://raw.githubusercontent.com/KaydenVRH/MacOS-rice/main/install.s
 ```
 
 `install.sh` installs the Command Line Tools and Homebrew if they're missing,
-clones this repo to `~/dotfiles`, installs everything in the
+clones this repo to `~/dotfiles` and the wallpapers to `~/programs/wallpapers`
+(when it has access), installs everything in the
 [`Brewfile`](Brewfile) (AeroSpace, kshell, lwp, borders, kitty, Ghostty, the
 fonts, the shell and terminal tools, yt-tui and the media tools), links the
 configs into place with Stow — files already there are moved to
