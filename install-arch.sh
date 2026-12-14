@@ -78,9 +78,9 @@ if command -v yt-tui >/dev/null 2>&1; then
 elif cargo install --locked --git https://github.com/KaydenVRH/yt-tui 2>/dev/null; then
   ok "built into ~/.cargo/bin"
 else
-  # The repo is private until release: clone it with your GitHub login, then
-  # `cargo install --locked --path <clone>`.
-  warn "couldn't build it from GitHub (private repo?); skipped"
+  # Rust or the network let it down: `cargo install --locked --git
+  # https://github.com/KaydenVRH/yt-tui` again later.
+  warn "couldn't build it from GitHub; skipped"
 fi
 
 say "Configs"
@@ -99,10 +99,10 @@ for package in "${PACKAGES[@]}"; do
 done
 [[ -d "$backup" ]] && echo "  Replaced files are in $backup"
 
-# The themes' kitty, neovim and Claude files are kshell's, and the wallpapers
-# their own repo; both private until release, so this needs your GitHub login
-# (gh auth login) and is skipped without it. kshell doesn't run here: its
-# checkout is only where the theme files come from.
+# The themes' kitty, neovim and Claude files are kshell's (public), and the
+# wallpapers their own repo (private: many are other artists'), which needs
+# your GitHub login (gh auth login) and is skipped without it. kshell doesn't
+# run here: its checkout is only where the theme files come from.
 mkdir -p "$HOME/programs" "$HOME/.claude/themes"
 for repo in kshell wallpapers; do
   if [[ -d "$HOME/programs/$repo/.git" ]]; then
