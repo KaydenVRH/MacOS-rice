@@ -13,7 +13,7 @@ margin_x        = 0
 margin_y        = 0
 corner_radius   = 0
 shape           = "panel"      # bar | panel: cut the bar as one of the theme's panels
-style           = "notch"      # strip | plate | float | split | pills | notch | bare | dock (alt-shift-s)
+style           = "pills"      # strip | plate | float | split | pills | notch | bare | dock (alt-shift-s)
 padding_x       = 12
 background      = "$background"    # from [theme] below
 blur            = true           # frosted-glass via NSVisualEffectView
@@ -101,6 +101,15 @@ padding   = 10
 # while on); click again to let them. Also `kshell trigger keep_awake_toggle`.
 [[bar.right]]
 type       = "caffeine"
+icon_color = "$dim"
+on_color   = "$mid"
+padding    = 6
+
+# Clips: the camera is lit while the last half minute of the screen is kept;
+# "jarvis, clip that" (or `kshell clip`) saves it and "clip" flashes here.
+# Click to pause or resume recording.
+[[bar.right]]
+type       = "clips"
 icon_color = "$dim"
 on_color   = "$mid"
 padding    = 6
@@ -427,6 +436,46 @@ background     = "#070A18AA"
 opacity        = 0.5
 blur           = 12
 
+[[theme_launcher.themes]]
+# Neon: a cyberpunk city at night. Hot magenta and electric cyan on purple-black,
+# sunset yellow. The wallpaper is a live lwp shader (a rain-soaked street of
+# blade signs, a neon equaliser at its end playing the music, the wet road
+# mirroring it all; the old synthwave one is `neon-classic`); menus strike up
+# like neon tubes and close like an old CRT, and tape glitches tear across.
+name           = "Neon"
+variant        = "Magenta"        # its name in the variant menu
+kitty          = "neon.conf"
+nvim           = "neon"
+claude         = "neon"
+wallpaper      = "~/programs/wallpapers/stills/neon.png"
+shader         = "neon"
+accent         = "#FF2E97"
+highlight      = "#00F0FF"
+foreground     = "#F5E6FF"
+dim            = "#7A5C99"
+mid            = "#FFD23F"
+background     = "#0B0418AA"
+
+# Neon's colour variant, from the menu on its card (built by kshell's
+# scripts/theme-variants.py and lwp's neon-violet shader).
+[[theme_launcher.themes]]
+# Violet: the street's signs in electric violet and orchid on a violet-black
+# night, the sunset's yellow kept.
+name           = "Neon Violet"
+variant_of     = "Neon"
+variant        = "Violet"
+kitty          = "neon-violet.conf"
+nvim           = "neon-violet"
+claude         = "neon-violet"
+wallpaper      = "~/programs/wallpapers/stills/neon-violet.png"
+shader         = "neon-violet"
+accent         = "#A83AFF"
+highlight      = "#E479FF"
+foreground     = "#F1E4FF"
+dim            = "#8060A8"
+mid            = "#FFD23F"
+background     = "#0D0320AA"
+
 [border]
 # Toggle at runtime with `kshell trigger border_toggle`.
 # Off: the focus border ([window_border]) takes its place.
@@ -511,3 +560,18 @@ gap     = 4      # how far outside the window the line runs
 radius  = 12     # the window's corner radius
 width   = 1.5
 glow    = 1.2    # 0…2
+
+# Clips, like a game clipper: the screen's last `seconds` are always kept, and
+# saying the phrase (on-device speech, default mic) saves them to `directory`.
+# `kshell clip [seconds]` does the same; `kshell clips` shows how it's doing.
+[clips]
+enabled    = true
+seconds    = 30
+phrase     = "jarvis, clip that"
+voice      = true
+mic        = false     # true: your mic as a second sound track
+directory  = "~/Movies/Clips"
+fps        = 60
+resolution = 1080      # picture height; 0 = the display's own
+codec      = "h264"    # h264 plays anywhere; hevc is smaller
+sound      = "Pop"     # played when a clip is taken; "" for none
