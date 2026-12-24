@@ -8,20 +8,10 @@ config-version = 2
 
 
 
-# kshell is started at login by ~/Library/LaunchAgents/dev.kayden.kshell.plist
-# (RunAtLoad, Aqua session). Don't start it from here too: an AeroSpace launch can
-# win the IPC socket before the GUI session is up and leave a half-built bar.
-# after-startup-command = ['exec-and-forget ~/.local/bin/kshell']
-# after-startup-command = ['exec-and-forget sketchybar']   # old bar (kept; sketchybarrc untouched)
-#after-startup-command = ['sketchybar']
-#exec-and-forget = ['sketchybar']
-# Notify the bar about workspace change
-exec-on-workspace-change = ['/bin/bash', '-c',
-    '$HOME/.local/bin/kshell trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
-]
-# exec-on-workspace-change = ['/bin/bash', '-c',
-#     'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
-# ]
+# kspaces (the workspaces in the menu bar) hears about changes from the two
+# hooks below; its launch agent starts it. kshell isn't used any more: the
+# config that drove it is in git, at 7e87595.
+exec-on-workspace-change = ['/usr/bin/notifyutil', '-p', 'dev.kayden.kspaces']
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 #after-startup-command = []
@@ -52,8 +42,8 @@ default-root-container-orientation = 'auto'
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
-# kshell's focus border follows focus at once (between windows of one app too)
-on-focus-changed = ['exec-and-forget $HOME/.local/bin/kshell trigger window_focus_changed']
+# Windows coming, going and moving show up as focus changes
+on-focus-changed = ['exec-and-forget /usr/bin/notifyutil -p dev.kayden.kspaces']
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
@@ -89,7 +79,7 @@ on-mode-changed = []
     inner.vertical =   10
     outer.left =       10
     outer.bottom =     10
-    outer.top =        [{ monitor."Built-in" = 19 }, 49]
+    outer.top =        [{ monitor."Built-in" = 15 }, 15]
     outer.right =      10
 
 # 'main' binding mode declaration
@@ -118,74 +108,22 @@ on-mode-changed = []
     # See: https://nikitabobko.github.io/AeroSpace/commands#exec-and-forget
     # You can uncomment the following lines to open up terminal with alt + enter shortcut
     # (like in i3)
-     alt-s = 'exec-and-forget $HOME/.local/bin/kshell trigger script_launcher_toggle'
 
-     # The dashboard — the time, weather, today, music, repos and batteries.
-     alt-d = 'exec-and-forget $HOME/.local/bin/kshell trigger dashboard_toggle'
+     # The drop-down terminal, a tmux window per tool (scripts/drop.sh). The same
+     # key again puts it away.
+     alt-enter = 'exec-and-forget $HOME/dotfiles/scripts/drop.sh term'
+     alt-a = 'exec-and-forget $HOME/dotfiles/scripts/drop.sh music kmus'
+     alt-c = 'exec-and-forget $HOME/dotfiles/scripts/drop.sh claude claude'
+     alt-m = 'exec-and-forget $HOME/dotfiles/scripts/drop.sh recall recall'
 
-     # Fleet — the Techlab laptops.
-     alt-f = 'exec-and-forget $HOME/.local/bin/kshell trigger fleet_toggle'
+     # Music. The media keys work too; these work even when something else has
+     # claimed them.
+     alt-shift-m = 'exec-and-forget $HOME/.local/bin/kmus toggle'
+     alt-ctrl-m = 'exec-and-forget $HOME/.local/bin/kmus next'
+     alt-ctrl-shift-m = 'exec-and-forget $HOME/.local/bin/kmus prev'
 
-     # The app launcher.
-     alt-r = 'exec-and-forget $HOME/.local/bin/kshell trigger app_launcher_toggle'
-
-     # Claude Code: one conversation that keeps going.
-     alt-c = 'exec-and-forget $HOME/.local/bin/kshell trigger claude_toggle'
-
-     alt-w = 'exec-and-forget $HOME/.local/bin/kshell trigger wallpaper_launcher_toggle'
-
-     alt-t = 'exec-and-forget $HOME/.local/bin/kshell trigger theme_launcher_toggle'
-
-     # kshell's quick terminal: a real shell in a panel, kept while hidden.
-     alt-enter = 'exec-and-forget $HOME/.local/bin/kshell trigger terminal_toggle'
-
-     # The bar's styles as a deck of cards: the bar tries each on as you browse.
-     alt-shift-s = 'exec-and-forget $HOME/.local/bin/kshell trigger bar_style_toggle'
-
-     # Chameleon again from the wallpaper on now (after changing it outside kshell).
-     alt-shift-t = 'exec-and-forget $HOME/.local/bin/kshell trigger theme_apply Chameleon'
-
-     alt-a = 'exec-and-forget $HOME/.local/bin/kshell trigger music_launcher_toggle'
-
-     # Media transport. The media keys work too — kshell registers itself as the
-     # system's now-playing app — but these work from any window and even when
-     # something else has claimed the keys.
-     alt-shift-m = 'exec-and-forget $HOME/.local/bin/kshell trigger music_play_pause'
-     alt-ctrl-m = 'exec-and-forget $HOME/.local/bin/kshell trigger music_next'
-     alt-ctrl-shift-m = 'exec-and-forget $HOME/.local/bin/kshell trigger music_previous'
-
-     # The now-playing widget: the song, the line being sung, hidden, and round.
-     alt-p = 'exec-and-forget $HOME/.local/bin/kshell trigger now_playing_cycle'
-
-     # The browser (kbrowse), dropping in under the bar.
-     alt-o = 'exec-and-forget $HOME/.local/bin/kshell trigger browser_toggle'
-
-     # recall, the second memory: capture a note or reminder, see what's due.
-     alt-m = 'exec-and-forget $HOME/.local/bin/kshell trigger recall_toggle'
-
-     # Learning progress (~/.local/share/kshell/panels/progress).
-     alt-i = 'exec-and-forget $HOME/.local/bin/kshell trigger panel_toggle progress'
-
-     # The screen border (the bar's glass carried around the screen edge).
-     alt-b = 'exec-and-forget $HOME/.local/bin/kshell trigger border_toggle'
-
-     # Animations on/off: off, menus simply appear and workspaces jump.
-     alt-shift-a = 'exec-and-forget $HOME/.local/bin/kshell trigger animations_toggle'
-
-     # The Bluetooth menu — paired devices, connect/disconnect, radio power.
-     alt-shift-b = 'exec-and-forget $HOME/.local/bin/kshell trigger bluetooth_menu_toggle'
-
-     # The notification centre — the sidebar of things that have arrived.
-     alt-n = 'exec-and-forget $HOME/.local/bin/kshell trigger notification_center_toggle'
-
-     # Clipboard history — what you've copied lately; Enter pastes it back.
-     alt-v = 'exec-and-forget $HOME/.local/bin/kshell trigger clipboard_toggle'
-
-     # Power — lock, sleep, display off, restart, shut down, log out.
-     alt-x = 'exec-and-forget $HOME/.local/bin/kshell trigger power_menu_toggle'
-
-     # The media centre (the island that grows out of the bar's now-playing) is
-     # deliberately unbound: open it by clicking the now-playing widget.
+     # The browser (kbrowse), dropping in under the menu bar.
+     alt-o = 'exec-and-forget /usr/bin/open -g kbrowse://toggle'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
     alt-slash = 'layout tiles horizontal vertical'
@@ -217,33 +155,30 @@ on-mode-changed = []
     # See: https://nikitabobko.github.io/AeroSpace/commands#fullscreen
     alt-shift-space = 'layout floating tiling'
 
-    # Through kshell, which slides the windows across instead of letting them
-    # jump (`kshell workspace`; falls back to plain aerospace when kshell is down).
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
-    alt-1 = 'exec-and-forget $HOME/.local/bin/kshell workspace 1'
-    alt-2 = 'exec-and-forget $HOME/.local/bin/kshell workspace 2'
-    alt-3 = 'exec-and-forget $HOME/.local/bin/kshell workspace 3'
-    alt-4 = 'exec-and-forget $HOME/.local/bin/kshell workspace 4'
-    alt-5 = 'exec-and-forget $HOME/.local/bin/kshell workspace 5'
-    alt-6 = 'exec-and-forget $HOME/.local/bin/kshell workspace 6'
-    alt-7 = 'exec-and-forget $HOME/.local/bin/kshell workspace 7'
-    alt-8 = 'exec-and-forget $HOME/.local/bin/kshell workspace 8'
-    alt-9 = 'exec-and-forget $HOME/.local/bin/kshell workspace 9'
+    alt-1 = 'workspace 1'
+    alt-2 = 'workspace 2'
+    alt-3 = 'workspace 3'
+    alt-4 = 'workspace 4'
+    alt-5 = 'workspace 5'
+    alt-6 = 'workspace 6'
+    alt-7 = 'workspace 7'
+    alt-8 = 'workspace 8'
+    alt-9 = 'workspace 9'
 
-    # Through kshell too: the window flies off and the rest re-tile smoothly.
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-    alt-shift-1 = 'exec-and-forget $HOME/.local/bin/kshell move 1'
-    alt-shift-2 = 'exec-and-forget $HOME/.local/bin/kshell move 2'
-    alt-shift-3 = 'exec-and-forget $HOME/.local/bin/kshell move 3'
-    alt-shift-4 = 'exec-and-forget $HOME/.local/bin/kshell move 4'
-    alt-shift-5 = 'exec-and-forget $HOME/.local/bin/kshell move 5'
-    alt-shift-6 = 'exec-and-forget $HOME/.local/bin/kshell move 6'
-    alt-shift-7 = 'exec-and-forget $HOME/.local/bin/kshell move 7'
-    alt-shift-8 = 'exec-and-forget $HOME/.local/bin/kshell move 8'
-    alt-shift-9 = 'exec-and-forget $HOME/.local/bin/kshell move 9'
+    alt-shift-1 = 'move-node-to-workspace 1'
+    alt-shift-2 = 'move-node-to-workspace 2'
+    alt-shift-3 = 'move-node-to-workspace 3'
+    alt-shift-4 = 'move-node-to-workspace 4'
+    alt-shift-5 = 'move-node-to-workspace 5'
+    alt-shift-6 = 'move-node-to-workspace 6'
+    alt-shift-7 = 'move-node-to-workspace 7'
+    alt-shift-8 = 'move-node-to-workspace 8'
+    alt-shift-9 = 'move-node-to-workspace 9'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
-    alt-tab = 'exec-and-forget $HOME/.local/bin/kshell workspace back-and-forth'
+    alt-tab = 'workspace-back-and-forth'
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
     alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
