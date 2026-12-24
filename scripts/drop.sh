@@ -33,4 +33,7 @@ if tmux list-clients -t =drop -F '#{client_flags}' 2>/dev/null | grep -q focused
 else
   tmux select-window -t "=drop:=$name"
 fi
-exec "$kitten" quick-access-terminal --detach tmux attach-session -t =drop
+# Not kitten's own --detach: started from AeroSpace (no terminal) that exits 0
+# and opens nothing.
+nohup "$kitten" quick-access-terminal tmux attach-session -t =drop \
+  </dev/null >"${TMPDIR:-/tmp}/drop.log" 2>&1 &
