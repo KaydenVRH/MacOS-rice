@@ -16,6 +16,7 @@
 # you are already looking — and falls back to a macOS banner when kshell isn't
 # running. Both are deliberate: an agent that pings while you are watching is
 # noise, and one that fails silently is worse than no notification at all.
+# Under glasstty the card goes there instead, and a click goes to the pane.
 #
 # Environment:
 #   KSHELL_NOTIFY_OFF=1           do nothing at all
@@ -51,6 +52,13 @@ case "$kind" in
     ;;
 esac
 
+# glasstty, when that is the desktop.
+gt_bin="$HOME/.local/bin/glasstty"
+gt_sock="${TMPDIR:-/tmp}/glasstty-main.sock"
+gt() { GLASSTTY_SOCK="$gt_sock" "$gt_bin" msg "$@" 2>/dev/null; }
+gt_panes=
+[ -S "$gt_sock" ] && [ -x "$gt_bin" ] && gt_panes=$(gt list-panes)
+
 # Already looking at it? Then there is nothing to announce.
 if [ "${KSHELL_NOTIFY_ALWAYS:-}" != "1" ]; then
   front=$(/usr/bin/lsappinfo front 2>/dev/null || true)
@@ -58,6 +66,15 @@ if [ "${KSHELL_NOTIFY_ALWAYS:-}" != "1" ]; then
     front_name=$(/usr/bin/lsappinfo info -only name "$front" 2>/dev/null \
       | sed -n 's/.*"LSDisplayName"="\(.*\)"/\1/p')
     case "${front_name:-}" in
+      glasstty)
+        # In front whenever any terminal has the keyboard: is it the one this runs in?
+        focused=$(printf '%s\n' "$gt_panes" | grep ' focused$')
+        if [ -n "${TMUX:-}" ]; then
+          case "$focused" in *" term:tmux "*) exit 0 ;; esac
+        elif [ -n "${GLASSTTY_PANE:-}" ]; then
+          case "$focused" in *" $GLASSTTY_PANE "*) exit 0 ;; esac
+        fi
+        ;;
       kitty|iTerm|iTerm2|WezTerm|Alacritty|Ghostty|Terminal|Warp|Hyper|tmux) exit 0 ;;
     esac
   fi
@@ -122,6 +139,18 @@ terminal_app() {
     *) echo "" ;;
   esac
 }
+
+if [ "${KSHELL_NOTIFY_OFFLINE:-}" != "1" ] && [ -n "$gt_panes" ]; then
+  urgent=
+  [ "$kind" = done ] || urgent=-u
+  pane=${GLASSTTY_PANE:-}
+  [ -z "${TMUX:-}" ] || pane=$(printf '%s\n' "$gt_panes" | sed -n 's/^[^ ]* \(%[0-9]*\) .* term:tmux .*/\1/p' | head -1)
+  action="${KSHELL_NOTIFY_ACTION:-}"
+  [ -n "$action" ] || [ -z "$pane" ] || action="GLASSTTY_SOCK='$gt_sock' '$gt_bin' msg select-pane -t '$pane'"
+  # Older versions don't know -a and -c.
+  gt notify $urgent -a "$agent" ${action:+-c "$action"} "$title" "$message" >/dev/null && exit 0
+  gt notify $urgent "$title" "$message" >/dev/null && exit 0
+fi
 
 kshell_bin="$HOME/.local/bin/kshell"
 if [ "${KSHELL_NOTIFY_OFFLINE:-}" != "1" ] && [ -x "$kshell_bin" ]; then
