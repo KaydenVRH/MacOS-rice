@@ -54,6 +54,7 @@ includes `${KITTY_OS}.conf` (`macos.conf` or `linux.conf`) last.
 | Directory | Managed configuration |
 | --- | --- |
 | `aerospace/` | `~/.aerospace.toml` |
+| `glasstty/` | `~/.config/glasstty` |
 | `claude/` | Claude Code: `CLAUDE.md` and the skills in `~/.claude/skills` |
 | `fastfetch/` | `~/.config/fastfetch/` |
 | `fontconfig/` | `~/.config/fontconfig/` (Linux) |
@@ -76,7 +77,7 @@ With GNU Stow installed, packages can be linked from this directory with:
 
 ```sh
 cd ~/dotfiles
-stow -t "$HOME" aerospace claude fastfetch ghostty git herdr karabiner ked kitty kshell nvim opencode programs tmux zsh
+stow -t "$HOME" aerospace claude fastfetch ghostty git glasstty herdr karabiner ked kitty kshell nvim opencode programs tmux zsh
 ```
 
 Not here on purpose: `~/.claude/settings.json` (kshell rewrites its theme, and
