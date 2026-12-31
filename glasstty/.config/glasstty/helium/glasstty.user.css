@@ -1,0 +1,243 @@
+/* ==UserStyle==
+@name         glasstty
+@namespace    github.com/KaydenVRH
+@version      1.0.0
+@description  Web pages that look like they run on tty1: the console font, square corners and glasstty's themes.
+@author       KaydenVRH
+@updateURL    https://raw.githubusercontent.com/KaydenVRH/MacOS-rice/main/glasstty/.config/glasstty/helium/glasstty.user.css
+@preprocessor uso
+@advanced dropdown theme "Theme" {
+purple "purple" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#0e0718;--gt-fg:#d0c0ee;--gt-accent:#b26bff;--gt-ink:#12091f;--gt-notice:#ff8bd8;--gt-bar:#1c102e;--gt-bar-fg:#d9c9f5;--gt-raised:#3d2466;--gt-muted:#9480b8;--gt-line:#5f4488;--gt-red:#ff86ab;--gt-green:#a5f0c4;--gt-yellow:#ffb86b;--gt-blue:#a3a5ff;--gt-cyan:#a6e6ff; EOT;
+vga "vga" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#000000;--gt-fg:#aaaaaa;--gt-accent:#00aa00;--gt-ink:#000000;--gt-notice:#ffff55;--gt-bar:#101c10;--gt-bar-fg:#cccccc;--gt-raised:#1f3a1f;--gt-muted:#7f8f7f;--gt-line:#555555;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
+tmux "tmux" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#000000;--gt-fg:#aaaaaa;--gt-accent:#00aa00;--gt-ink:#000000;--gt-notice:#ffff55;--gt-bar:#101c10;--gt-bar-fg:#cccccc;--gt-raised:#1f3a1f;--gt-muted:#7f8f7f;--gt-line:#555555;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
+archbtw "archbtw" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#212121;--gt-fg:#dddddd;--gt-accent:#00ffd6;--gt-ink:#212121;--gt-notice:#ffcb6b;--gt-bar:#212121;--gt-bar-fg:#dddddd;--gt-raised:#3a3a3a;--gt-muted:#8a8a8a;--gt-line:#6a6a6a;--gt-red:#ff869a;--gt-green:#ddffa7;--gt-yellow:#ffe585;--gt-blue:#9cc4ff;--gt-cyan:#a3f7ff; EOT;
+amber "amber" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#100800;--gt-fg:#ffb000;--gt-accent:#ffb000;--gt-ink:#100800;--gt-notice:#ffe0a0;--gt-bar:#241300;--gt-bar-fg:#ffc850;--gt-raised:#4a2c00;--gt-muted:#b07a10;--gt-line:#6b4400;--gt-red:#ff8c1a;--gt-green:#ffc233;--gt-yellow:#ffd060;--gt-blue:#cc8a1f;--gt-cyan:#ffc850; EOT;
+phosphor "phosphor" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#001200;--gt-fg:#33ff66;--gt-accent:#33ff66;--gt-ink:#001200;--gt-notice:#ccffd8;--gt-bar:#002b0a;--gt-bar-fg:#80ffa0;--gt-raised:#0a4a1c;--gt-muted:#2fae54;--gt-line:#0d5c22;--gt-red:#40cc66;--gt-green:#80ffa0;--gt-yellow:#a0ffb8;--gt-blue:#2e9e50;--gt-cyan:#8cffaa; EOT;
+norton "norton" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#0000aa;--gt-fg:#55ffff;--gt-accent:#ffff55;--gt-ink:#0000aa;--gt-notice:#ff5555;--gt-bar:#00aaaa;--gt-bar-fg:#000000;--gt-raised:#55ffff;--gt-muted:#004444;--gt-line:#00aaaa;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
+c64 "c64" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#40318d;--gt-fg:#a59ade;--gt-accent:#c9c2f5;--gt-ink:#40318d;--gt-notice:#c9d487;--gt-bar:#352879;--gt-bar-fg:#d8d2ff;--gt-raised:#5a4bb0;--gt-muted:#9a8fd6;--gt-line:#7869c4;--gt-red:#cb7e75;--gt-green:#9ae29b;--gt-yellow:#e8f0a8;--gt-blue:#a59ade;--gt-cyan:#a0e4ea; EOT;
+bsd "bsd" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#000000;--gt-fg:#aaaaaa;--gt-accent:#5555ff;--gt-ink:#ffffff;--gt-notice:#ff5555;--gt-bar:#0000aa;--gt-bar-fg:#ffffff;--gt-raised:#3333cc;--gt-muted:#aaaaff;--gt-line:#555555;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
+paper "paper" <<<EOT color-scheme:light;--gt-dark:0;--gt-bg:#eee8d5;--gt-fg:#2b2b2b;--gt-accent:#2b2b2b;--gt-ink:#eee8d5;--gt-notice:#a8201a;--gt-bar:#d9d1b8;--gt-bar-fg:#2b2b2b;--gt-raised:#c2b99c;--gt-muted:#6b6655;--gt-line:#a8a08a;--gt-red:#a8201a;--gt-green:#3d6b1f;--gt-yellow:#8a6100;--gt-blue:#1f4e8c;--gt-cyan:#14696b; EOT;
+gruvbox "gruvbox" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#282828;--gt-fg:#ebdbb2;--gt-accent:#b8bb26;--gt-ink:#282828;--gt-notice:#fabd2f;--gt-bar:#1d2021;--gt-bar-fg:#ebdbb2;--gt-raised:#3c3836;--gt-muted:#a89984;--gt-line:#665c54;--gt-red:#fb4934;--gt-green:#b8bb26;--gt-yellow:#fabd2f;--gt-blue:#83a598;--gt-cyan:#8ec07c; EOT;
+dracula "dracula" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#282a36;--gt-fg:#f8f8f2;--gt-accent:#bd93f9;--gt-ink:#282a36;--gt-notice:#ff79c6;--gt-bar:#21222c;--gt-bar-fg:#f8f8f2;--gt-raised:#44475a;--gt-muted:#8a96c8;--gt-line:#6272a4;--gt-red:#ff6e6e;--gt-green:#69ff94;--gt-yellow:#ffffa5;--gt-blue:#d6acff;--gt-cyan:#a4ffff; EOT;
+}
+@advanced dropdown font "Console font" {
+all "On every page" <<<EOT .gt-font-on, html EOT;
+none "Off" <<<EOT .gt-font-off EOT;
+}
+@advanced dropdown corners "Corners" {
+square "Square" <<<EOT html EOT;
+site "As the site has them" <<<EOT .gt-corners-off EOT;
+}
+==/UserStyle== */
+
+/* ------------------------------------------------------------------ every page */
+@-moz-document regexp("https?://.*") {
+	:root { /*[[theme]]*/ --gt-hover: color-mix(in srgb, var(--gt-raised) 55%, var(--gt-bg)); --gt-soft: color-mix(in srgb, var(--gt-line) 60%, transparent); }
+
+	::selection { background: var(--gt-accent) !important; color: var(--gt-ink) !important; }
+	:root { accent-color: var(--gt-accent); scrollbar-color: var(--gt-line) var(--gt-bg) !important; }
+	:focus-visible { outline: 1px solid var(--gt-accent) !important; outline-offset: 1px !important; }
+	input, textarea, [contenteditable="true"] { caret-color: var(--gt-accent) !important; caret-shape: block; }
+
+	/* The font. Icon fonts draw their pictures with letters, so they are left alone. */
+	:is(/*[[font]]*/) :is(body, body *):not(
+		i, svg, svg *, [class*="icon" i]:not(button, a, [class*="button" i], [class*="btn" i], :has(*)), [class*="symbol" i], [class*="glyph" i], [class*="emoji" i], [class^="fa-"], [class*=" fa-"], .fa,
+		[class*="codicon"], .katex *, .MathJax *, mjx-container *, math, math *) {
+		font-family: "glasstty", "BlexMono Nerd Font Mono", ui-monospace, monospace !important;
+		letter-spacing: -.02em !important;
+	}
+
+	/* Corners, and the shadows that go with them. Pictures of people stay round where the site wants that. */
+	:is(/*[[corners]]*/) :is(body *, body *::before, body *::after):not(img, [class*="avatar" i], [class*="avatar" i] *, [class*="spinner" i], [type="radio"]) { border-radius: 0 !important; }
+}
+
+/* ------------------------------------------------------------------ YouTube */
+@-moz-document domain("youtube.com") {
+	html, html[dark], [dark], ytd-app, ytd-masthead, .ytp-popup {
+		--yt-spec-base-background: var(--gt-bg) !important;
+		--yt-spec-raised-background: var(--gt-bar) !important;
+		--yt-spec-menu-background: var(--gt-bar) !important;
+		--yt-spec-inverted-background: var(--gt-accent) !important;
+		--yt-spec-additive-background: var(--gt-bar) !important;
+		--yt-spec-general-background-a: var(--gt-bg) !important;
+		--yt-spec-general-background-b: var(--gt-bg) !important;
+		--yt-spec-general-background-c: var(--gt-bg) !important;
+		--yt-spec-brand-background-primary: var(--gt-bar) !important;
+		--yt-spec-brand-background-secondary: var(--gt-bar) !important;
+		--yt-spec-brand-background-solid: var(--gt-bg) !important;
+		--yt-spec-text-primary: var(--gt-fg) !important;
+		--yt-spec-text-secondary: var(--gt-muted) !important;
+		--yt-spec-text-disabled: var(--gt-line) !important;
+		--yt-spec-text-primary-inverse: var(--gt-ink) !important;
+		--yt-spec-call-to-action: var(--gt-accent) !important;
+		--yt-spec-call-to-action-inverse: var(--gt-ink) !important;
+		--yt-spec-suggested-action: var(--gt-bar) !important;
+		--yt-spec-icon-active-other: var(--gt-accent) !important;
+		--yt-spec-icon-inactive: var(--gt-fg) !important;
+		--yt-spec-icon-disabled: var(--gt-line) !important;
+		--yt-spec-brand-icon-active: var(--gt-accent) !important;
+		--yt-spec-brand-icon-inactive: var(--gt-fg) !important;
+		--yt-spec-badge-chip-background: var(--gt-bar) !important;
+		--yt-spec-button-chip-background-hover: var(--gt-raised) !important;
+		--yt-spec-touch-response: var(--gt-raised) !important;
+		--yt-spec-10-percent-layer: var(--gt-soft) !important;
+		--yt-spec-outline: var(--gt-soft) !important;
+		--yt-spec-mono-filled-hover: var(--gt-notice) !important;
+		--yt-spec-mono-tonal-hover: var(--gt-raised) !important;
+		--yt-spec-static-brand-red: var(--gt-accent) !important;
+		--yt-spec-static-overlay-background-brand: var(--gt-accent) !important;
+		--yt-spec-static-clear-color: var(--gt-bg) !important;
+		--yt-spec-themed-blue: var(--gt-accent) !important;
+		--yt-spec-frosted-glass-desktop: var(--gt-bg) !important;
+		--yt-spec-overlay-background-medium: color-mix(in srgb, var(--gt-bg) 80%, transparent) !important;
+		--yt-sys-color-baseline--base-background: var(--gt-bg) !important;
+		--yt-sys-color-baseline--raised-background: var(--gt-bar) !important;
+		--yt-sys-color-baseline--menu-background: var(--gt-bar) !important;
+		--yt-sys-color-baseline--additive-background: var(--gt-bar) !important;
+		--yt-sys-color-baseline--button-chip-background-hover: var(--gt-raised) !important;
+		--yt-sys-color-baseline--call-to-action: var(--gt-accent) !important;
+		--yt-sys-color-baseline--call-to-action-hover: var(--gt-notice) !important;
+		--yt-sys-color-baseline--frosted-glass-desktop: var(--gt-bg) !important;
+		--yt-sys-color-baseline--inverted-background: var(--gt-accent) !important;
+		--yt-sys-color-baseline--inverted-background-hover: var(--gt-notice) !important;
+		--yt-sys-color-baseline--mono-filled-hover: var(--gt-notice) !important;
+		--yt-sys-color-baseline--mono-tonal-hover: var(--gt-raised) !important;
+		--yt-sys-color-baseline--outline: var(--gt-soft) !important;
+		--yt-sys-color-baseline--outline-opaque: var(--gt-line) !important;
+		--yt-sys-color-baseline--text-primary: var(--gt-fg) !important;
+		--yt-sys-color-baseline--text-secondary: var(--gt-muted) !important;
+		--yt-sys-color-baseline--text-disabled: var(--gt-line) !important;
+		--yt-sys-color-baseline--text-primary-inverse: var(--gt-ink) !important;
+		--yt-sys-color-baseline--touch-response: var(--gt-raised) !important;
+		--ytd-searchbox-background: var(--gt-bg) !important;
+		--ytd-searchbox-border-color: var(--gt-line) !important;
+		--ytd-searchbox-legacy-border-color: var(--gt-line) !important;
+		--ytd-searchbox-legacy-button-color: var(--gt-bar) !important;
+		--ytd-searchbox-legacy-button-border-color: var(--gt-line) !important;
+	}
+	ytd-app, #masthead-container ytd-masthead, #background.ytd-masthead, ytd-mini-guide-renderer, ytd-mini-guide-entry-renderer, #guide-content, #guide-inner-content,
+	ytd-feed-filter-chip-bar-renderer #chips-wrapper, #page-manager, tp-yt-app-drawer { background: var(--gt-bg) !important; }
+	#masthead-container { border-bottom: 1px solid var(--gt-line); }
+	#cinematics, .ytd-watch-flexy #cinematics-container { display: none !important; }
+
+	/* Newer parts of the page take their colours from names that change with every release, so these go by class. */
+	ytd-app, h1, h2, h3, #video-title, .ytLockupMetadataViewModelTitle, .ytAttributedStringHost, .ytAttributedStringLinkInheritColor, yt-formatted-string:not([class*="metadata-line"]),
+	ytd-watch-metadata *, .ytSearchboxComponentInput, ytd-comment-view-model #content-text * { color: var(--gt-fg); }
+	h1.ytd-watch-metadata yt-formatted-string, .ytLockupMetadataViewModelTitle .ytAttributedStringHost, #description-inner *, #owner #text a, .ytSearchboxComponentInput, #content-text .ytAttributedStringHost { color: var(--gt-fg) !important; }
+	.ytContentMetadataViewModelMetadataText, .ytContentMetadataViewModelMetadataText *, #metadata-line *, #owner-sub-count { color: var(--gt-muted) !important; }
+	.ytAttributedStringLinkCallToActionColor, #description-inner a, a.yt-formatted-string[href*="redirect"] { color: var(--gt-accent) !important; }
+	ytd-watch-metadata #description { background: var(--gt-bar) !important; border: 1px solid var(--gt-line); }
+	.ytSearchboxComponentInputBox { background: var(--gt-bg) !important; border-color: var(--gt-line) !important; }
+	.ytSearchboxComponentInputBoxHasFocus { border-color: var(--gt-accent) !important; }
+	.ytSearchboxComponentSearchButton { background: var(--gt-bar) !important; border-color: var(--gt-line) !important; color: var(--gt-fg) !important; }
+
+	/* chips and buttons as keys, the one that matters in inverse video */
+	yt-chip-cloud-chip-renderer, .ytChipShapeChip, .ytSpecButtonShapeNextTonal, .yt-spec-button-shape-next--tonal { background: var(--gt-bar) !important; color: var(--gt-fg) !important; box-shadow: none !important; }
+	.ytSpecButtonShapeNextTonal:hover, .ytChipShapeChip:hover { background: var(--gt-raised) !important; }
+	.ytChipShapeActive, yt-chip-cloud-chip-renderer[selected], .ytSpecButtonShapeNextFilled, .yt-spec-button-shape-next--filled { background: var(--gt-accent) !important; color: var(--gt-ink) !important; }
+	:is(.ytSpecButtonShapeNextFilled, .ytChipShapeActive) * { color: var(--gt-ink) !important; }
+	.ytSpecButtonShapeNextFilled:hover { background: var(--gt-notice) !important; }
+	.ytSpecButtonShapeNextOutline, .yt-spec-button-shape-next--outline { border-color: var(--gt-line) !important; }
+	:is(.ytSpecButtonShapeNextOutline, .ytSpecButtonShapeNextCallToAction, .yt-spec-button-shape-next--outline):not(.ytSpecButtonShapeNextFilled), :is(.ytSpecButtonShapeNextOutline, .ytSpecButtonShapeNextCallToAction):not(.ytSpecButtonShapeNextFilled) * { color: var(--gt-accent) !important; }
+
+	/* thumbnails in a plain frame that lights up */
+	ytd-thumbnail, yt-thumbnail-view-model { border: 1px solid var(--gt-line); box-sizing: border-box; }
+	:is(ytd-video-renderer, ytd-rich-item-renderer, yt-lockup-view-model, ytd-compact-video-renderer):hover :is(ytd-thumbnail, yt-thumbnail-view-model) { border-color: var(--gt-accent); }
+	:is(ytd-video-renderer, ytd-rich-item-renderer, yt-lockup-view-model, ytd-compact-video-renderer):hover :is(#video-title, h3, h3 *) { color: var(--gt-accent) !important; }
+	badge-shape, .yt-badge-shape, ytd-thumbnail-overlay-time-status-renderer { background: var(--gt-bg) !important; color: var(--gt-fg) !important; }
+
+	/* the player's bar */
+	.ytp-play-progress, .ytp-swatch-background-color, .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment, #progress.ytd-thumbnail-overlay-resume-playback-renderer { background: var(--gt-accent) !important; }
+	.ytp-scrubber-button { background: var(--gt-notice) !important; }
+	.ytp-popup, .ytp-tooltip-text, .ytp-settings-menu { background: var(--gt-bar) !important; }
+	#movie_player, .ytdPlayerContainer { outline: 1px solid var(--gt-line); }
+}
+
+/* ------------------------------------------------------------------ GitHub */
+@-moz-document domain("github.com"), domain("gist.github.com") {
+	html, [data-color-mode] {
+		--bgColor-default: var(--gt-bg) !important; --bgColor-muted: var(--gt-bar) !important; --bgColor-inset: var(--gt-bg) !important;
+		--bgColor-emphasis: var(--gt-raised) !important; --bgColor-disabled: var(--gt-bar) !important; --bgColor-inverse: var(--gt-fg) !important;
+		--bgColor-neutral-muted: color-mix(in srgb, var(--gt-raised) 60%, transparent) !important; --bgColor-neutral-emphasis: var(--gt-raised) !important;
+		--bgColor-accent-emphasis: var(--gt-accent) !important; --bgColor-accent-muted: color-mix(in srgb, var(--gt-accent) 15%, transparent) !important;
+		--bgColor-success-emphasis: var(--gt-accent) !important; --bgColor-open-emphasis: color-mix(in srgb, var(--gt-green) 60%, var(--gt-bg)) !important;
+		--fgColor-default: var(--gt-fg) !important; --fgColor-muted: var(--gt-muted) !important; --fgColor-disabled: var(--gt-line) !important;
+		--fgColor-accent: var(--gt-accent) !important; --fgColor-link: var(--gt-accent) !important; --fgColor-success: var(--gt-green) !important; --fgColor-open: var(--gt-green) !important;
+		--fgColor-attention: var(--gt-yellow) !important; --fgColor-severe: var(--gt-yellow) !important; --fgColor-danger: var(--gt-red) !important; --fgColor-closed: var(--gt-red) !important;
+		--fgColor-done: var(--gt-notice) !important; --fgColor-sponsors: var(--gt-notice) !important; --fgColor-onInverse: var(--gt-bg) !important;
+		--borderColor-default: var(--gt-line) !important; --borderColor-muted: var(--gt-soft) !important; --borderColor-emphasis: var(--gt-line) !important; --borderColor-translucent: var(--gt-soft) !important;
+		--borderColor-neutral-muted: var(--gt-soft) !important; --borderColor-accent-emphasis: var(--gt-accent) !important; --border-default: 1px solid var(--gt-line) !important; --border-muted: 1px solid var(--gt-soft) !important;
+		--button-default-bgColor-rest: var(--gt-bar) !important; --button-default-bgColor-hover: var(--gt-raised) !important; --button-default-bgColor-active: var(--gt-raised) !important; --button-default-bgColor-selected: var(--gt-raised) !important;
+		--button-default-borderColor-rest: var(--gt-line) !important; --button-default-borderColor-hover: var(--gt-accent) !important; --button-default-fgColor-rest: var(--gt-fg) !important;
+		--button-primary-bgColor-rest: var(--gt-accent) !important; --button-primary-bgColor-hover: var(--gt-notice) !important; --button-primary-bgColor-active: var(--gt-notice) !important;
+		--button-primary-fgColor-rest: var(--gt-ink) !important; --button-primary-iconColor-rest: var(--gt-ink) !important; --button-primary-borderColor-rest: var(--gt-accent) !important; --button-primary-borderColor-hover: var(--gt-notice) !important;
+		--button-invisible-fgColor-rest: var(--gt-fg) !important; --button-invisible-iconColor-rest: var(--gt-muted) !important; --button-invisible-bgColor-hover: var(--gt-raised) !important;
+		--buttonCounter-default-bgColor-rest: var(--gt-raised) !important; --button-star-iconColor: var(--gt-yellow) !important;
+		--control-bgColor-rest: var(--gt-bar) !important; --control-bgColor-hover: var(--gt-raised) !important; --control-bgColor-active: var(--gt-raised) !important;
+		--control-transparent-bgColor-hover: var(--gt-raised) !important; --control-transparent-bgColor-active: var(--gt-raised) !important; --control-transparent-bgColor-selected: var(--gt-raised) !important;
+		--control-borderColor-rest: var(--gt-line) !important; --control-checked-bgColor-rest: var(--gt-accent) !important; --control-fgColor-rest: var(--gt-fg) !important; --control-iconColor-rest: var(--gt-muted) !important;
+		--header-bgColor: var(--gt-bg) !important; --headerSearch-bgColor: var(--gt-bg) !important; --headerSearch-borderColor: var(--gt-line) !important; --page-header-bgColor: var(--gt-bg) !important;
+		--overlay-bgColor: var(--gt-bar) !important; --overlay-borderColor: var(--gt-line) !important; --overlay-backdrop-bgColor: color-mix(in srgb, var(--gt-bg) 70%, transparent) !important;
+		--underlineNav-borderColor-active: var(--gt-accent) !important; --underlineNav-borderColor-hover: var(--gt-line) !important;
+		--card-bgColor: var(--gt-bar) !important; --sideNav-bgColor-selected: var(--gt-raised) !important; --focus-outlineColor: var(--gt-accent) !important;
+		--treeViewItem-leadingVisual-iconColor-rest: var(--gt-accent) !important; --codeMirror-bgColor: var(--gt-bg) !important; --codeMirror-gutters-bgColor: var(--gt-bg) !important;
+		--contribution-default-bgColor-0: var(--gt-bar) !important; --contribution-default-bgColor-1: color-mix(in srgb, var(--gt-accent) 30%, var(--gt-bg)) !important;
+		--contribution-default-bgColor-2: color-mix(in srgb, var(--gt-accent) 50%, var(--gt-bg)) !important; --contribution-default-bgColor-3: color-mix(in srgb, var(--gt-accent) 75%, var(--gt-bg)) !important; --contribution-default-bgColor-4: var(--gt-accent) !important;
+		--color-canvas-default: var(--gt-bg) !important; --color-canvas-subtle: var(--gt-bar) !important; --color-fg-default: var(--gt-fg) !important; --color-fg-muted: var(--gt-muted) !important; --color-border-default: var(--gt-line) !important; --color-accent-fg: var(--gt-accent) !important;
+		--color-prettylights-syntax-comment: var(--gt-muted) !important; --color-prettylights-syntax-keyword: var(--gt-notice) !important; --color-prettylights-syntax-string: var(--gt-green) !important;
+		--color-prettylights-syntax-constant: var(--gt-cyan) !important; --color-prettylights-syntax-entity: var(--gt-accent) !important; --color-prettylights-syntax-entity-tag: var(--gt-green) !important; --color-prettylights-syntax-variable: var(--gt-yellow) !important;
+		--color-prettylights-syntax-storage-modifier-import: var(--gt-fg) !important;
+		--shadow-resting-small: none !important; --shadow-floating-small: 0 0 0 1px var(--gt-line) !important; --shadow-floating-medium: 0 0 0 1px var(--gt-line) !important; --shadow-floating-large: 0 0 0 1px var(--gt-line) !important;
+	}
+	.HeaderMktg { background: var(--gt-bg) !important; }
+	.AppHeader, .GlobalNav, .HeaderMktg { border-bottom: 1px solid var(--gt-line) !important; }
+}
+
+/* ------------------------------------------------------------------ DuckDuckGo */
+@-moz-document domain("duckduckgo.com") {
+	html, body, .dark-bg {
+		--ds-surface-canvas: var(--gt-bg) !important; --ds-surface-backdrop: var(--gt-bg) !important; --ds-surface-primary: var(--gt-bar) !important; --ds-surface-secondary: var(--gt-bar) !important; --ds-surface-tertiary: var(--gt-raised) !important;
+		--ds-accent-primary: var(--gt-accent) !important; --ds-accent-secondary: var(--gt-notice) !important; --ds-accent-tertiary: var(--gt-accent) !important; --ds-accent-primary-text-color: var(--gt-accent) !important; --ds-accent-primary-content-color: var(--gt-ink) !important;
+		--ds-text-primary: var(--gt-fg) !important; --ds-text-secondary: var(--gt-muted) !important; --ds-icons-primary: var(--gt-fg) !important; --ds-icons-secondary: var(--gt-muted) !important;
+		--ds-link-primary: var(--gt-accent) !important; --ds-link-header: var(--gt-accent) !important; --ds-link-primary-visited: var(--gt-notice) !important; --ds-link-secondary: var(--gt-muted) !important; --ds-link-secondary-hover: var(--gt-fg) !important;
+		--ds-input-primary-background-color: var(--gt-bg) !important; --ds-container-primary-background-color: var(--gt-bar) !important; --ds-container-primary-border-color: var(--gt-line) !important; --ds-container-secondary-background-color: var(--gt-bar) !important; --ds-container-secondary-border-color: var(--gt-line) !important;
+		--theme-col-bg-page: var(--gt-bg) !important; --theme-col-bg-header: var(--gt-bg) !important; --theme-col-bg-search: var(--gt-bg) !important; --theme-col-bg-card: var(--gt-bar) !important; --theme-col-bg-card-header: var(--gt-bar) !important; --theme-col-bg-modal: var(--gt-bar) !important; --theme-bg-dropdown: var(--gt-bar) !important; --theme-col-bg-ext-dropdown: var(--gt-bar) !important;
+		--theme-col-bg-button-primary: var(--gt-accent) !important; --theme-col-bg-button-primary-hover: var(--gt-notice) !important; --theme-col-bg-button-secondary: var(--gt-bar) !important; --theme-col-bg-button-secondary-hover: var(--gt-raised) !important; --theme-col-bg-pill: var(--gt-raised) !important;
+		--theme-col-txt-page-text: var(--gt-fg) !important; --theme-col-txt-title: var(--gt-accent) !important; --theme-col-txt-title-visited: var(--gt-notice) !important; --theme-col-txt-snippet: var(--gt-fg) !important; --theme-col-txt-url: var(--gt-muted) !important; --theme-col-txt-button-primary: var(--gt-ink) !important;
+		--theme-col-txt-card-title: var(--gt-fg) !important; --theme-col-txt-card-body: var(--gt-fg) !important; --theme-col-txt-link: var(--gt-accent) !important; --theme-col-border-ui: var(--gt-line) !important; --theme-col-border-card: var(--gt-line) !important;
+	}
+	html, body, #react-layout, .site-wrapper { background: var(--gt-bg) !important; }
+	#search_form, [data-testid="searchbox"], .search-wrap--header { box-shadow: 0 0 0 1px var(--gt-line) !important; background: var(--gt-bg) !important; }
+	/* a prompt before each result */
+	article[data-testid="result"] h2 a::before { content: "> "; color: var(--gt-muted); }
+}
+
+/* ------------------------------------------------------------------ Wikipedia */
+@-moz-document domain("wikipedia.org"), domain("wiktionary.org"), domain("mediawiki.org") {
+	html, body {
+		--background-color-base: var(--gt-bg) !important; --background-color-base-fixed: var(--gt-bg) !important; --background-color-neutral: var(--gt-bar) !important; --background-color-neutral-subtle: var(--gt-bar) !important; --background-color-interactive: var(--gt-raised) !important; --background-color-interactive--hover: var(--gt-raised) !important;
+		--background-color-interactive-subtle: var(--gt-bar) !important; --background-color-interactive-subtle--hover: var(--gt-raised) !important; --background-color-notice-subtle: var(--gt-bar) !important; --background-color-warning-subtle: var(--gt-bar) !important; --background-color-error-subtle: var(--gt-bar) !important; --background-color-success-subtle: var(--gt-bar) !important; --background-color-progressive-subtle: var(--gt-raised) !important; --background-color-progressive: var(--gt-accent) !important;
+		--background-color-disabled-subtle: var(--gt-bar) !important; --background-color-target-text: var(--gt-raised) !important;
+		--color-base: var(--gt-fg) !important; --color-base-fixed: var(--gt-fg) !important; --color-base--hover: var(--gt-fg) !important; --color-emphasized: var(--gt-fg) !important; --color-subtle: var(--gt-muted) !important; --color-neutral: var(--gt-fg) !important; --color-placeholder: var(--gt-muted) !important; --color-notice: var(--gt-fg) !important; --color-inverted: var(--gt-ink) !important; --color-inverted-fixed: var(--gt-ink) !important;
+		--color-progressive: var(--gt-accent) !important; --color-progressive--hover: var(--gt-notice) !important; --color-progressive--active: var(--gt-notice) !important; --color-link: var(--gt-accent) !important; --color-link--hover: var(--gt-notice) !important; --color-visited: color-mix(in srgb, var(--gt-accent) 65%, var(--gt-fg)) !important; --color-link--visited: color-mix(in srgb, var(--gt-accent) 65%, var(--gt-fg)) !important;
+		--color-link-red: var(--gt-red) !important; --color-destructive: var(--gt-red) !important; --color-error: var(--gt-red) !important; --color-success: var(--gt-green) !important; --color-warning: var(--gt-yellow) !important;
+		--border-color-base: var(--gt-line) !important; --border-color-subtle: var(--gt-soft) !important; --border-color-muted: var(--gt-soft) !important; --border-color-interactive: var(--gt-line) !important; --border-color-divider: var(--gt-line) !important; --border-color-progressive: var(--gt-accent) !important; --border-color-notice: var(--gt-line) !important; --border-color-emphasized: var(--gt-fg) !important; --box-shadow-color-base: var(--gt-line) !important; --accent-color-base: var(--gt-accent) !important;
+	}
+	/* tables and boxes that editors coloured by hand, for a white page */
+	.mw-parser-output :is(table, tr, th, td, .infobox, .navbox, .sidebar, .hatnote, .thumbinner, div)[style*="background"], .mw-parser-output :is(.infobox, .infobox th, .infobox td, .navbox, .navbox *, .sidebar, .wikitable, .wikitable th, .wikitable td, .ambox, .tmbox, .side-box, .portalbox) { background-color: var(--gt-bar) !important; color: var(--gt-fg) !important; border-color: var(--gt-line) !important; }
+	.mw-parser-output :is(.navbox a, .infobox a, .sidebar a) { color: var(--gt-accent) !important; }
+	img[src*="/math/"], .mwe-math-fallback-image-inline { filter: invert(var(--gt-dark)) hue-rotate(180deg); }
+	.mw-logo-wordmark, .mw-logo-tagline { filter: invert(var(--gt-dark)); }
+}
+
+/* ------------------------------------------------------------------ Hacker News */
+@-moz-document domain("news.ycombinator.com") {
+	body, #hnmain { background: var(--gt-bg) !important; }
+	#hnmain td[bgcolor="#ff6600"] { background: var(--gt-accent) !important; }
+	#hnmain td[bgcolor="#ff6600"] :is(a, .pagetop) { color: var(--gt-ink) !important; }
+	a:link, .commtext, .commtext a:link, td, .toptext { color: var(--gt-fg) !important; }
+	a:visited, .subtext, .subtext a, .sitebit, .sitebit a, .rank, .comhead, .comhead a, .reply a, .yclinks a { color: var(--gt-muted) !important; }
+	a:hover { color: var(--gt-accent) !important; }
+	.votearrow { filter: brightness(1.4); }
+	textarea, input { background: var(--gt-bar) !important; color: var(--gt-fg) !important; border: 1px solid var(--gt-line) !important; }
+}
