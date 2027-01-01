@@ -1,10 +1,35 @@
 #!/bin/sh
-# Runs when a glasstty theme is picked (theme-command). Dresses Helium in the same
-# colours: its theme is an unpacked extension, and it wears a new one on its next start.
-# The folder is the one kshell's Chameleon used, which Helium already has loaded.
+# Runs when glasstty starts and when a theme is picked (theme-command). Dresses other apps
+# in the same colours:
+#   Helium's pages   follow by themselves: helium/live reads the palette through a link
+#   Vesktop          at once: it watches its themes folder
+#   Helium's frame   on its next start: its theme is an unpacked extension
+# Vesktop's file and the Helium theme folder are the ones kshell's Chameleon used, which both
+# apps already have switched on.
 P=${XDG_STATE_HOME:-$HOME/.local/state}/glasstty/palette
 OUT=${HELIUM_THEME:-$HOME/Library/Application Support/kshell/chameleon-helium}
-[ -r "$P" ] && [ -d /Applications/Helium.app ] || exit 0
+VESKTOP=${VESKTOP_THEMES:-$HOME/Library/Application Support/vesktop/themes}
+HERE=$(cd "$(dirname "$0")/.." && pwd -P)
+[ -r "$P" ] || exit 0
+[ "$(readlink "$HERE/helium/live/palette")" = "$P" ] || ln -sfn "$P" "$HERE/helium/live/palette"
+
+if [ -d "$VESKTOP" ]; then
+  awk '
+  function hex(s,  i, v) { v = 0; for (i = 1; i <= length(s); i++) v = v * 16 + index("0123456789abcdef", tolower(substr(s, i, 1))) - 1; return v }
+  function put(name, key) { printf "  --gt-%s: %s;\n", name, colour[key] }
+  { colour[$1] = $2 }
+  END {
+	c = colour["background"]; light = hex(substr(c, 2, 2)) * .3 + hex(substr(c, 4, 2)) * .59 + hex(substr(c, 6, 2)) * .11 > 128
+	n = light ? 0 : 8 # on a light ground, the darker eight
+	printf "/**\n * @name glasstty\n * @description glasstty in %s. Written again each time a theme is picked.\n * @author KaydenVRH\n * @version 1.0.0\n */\n:root {\n", colour["theme"]
+	put("bg", "background"); put("fg", "foreground"); put("accent", "accent"); put("ink", "accent-text"); put("notice", "notice"); put("muted", "muted"); put("line", "border")
+	put("red", "color" (1 + n)); put("green", "color" (2 + n)); put("yellow", "color" (3 + n)); put("blue", "color" (4 + n)); put("cyan", "color" (6 + n))
+	printf "  --gt-far: %s;\n}\n", light ? "#000000" : "#ffffff"
+  }' "$P" | cat - "$HERE/vesktop/glasstty.css" > "$VESKTOP/.glasstty.new"
+  if cmp -s "$VESKTOP/.glasstty.new" "$VESKTOP/chameleon.theme.css"; then rm "$VESKTOP/.glasstty.new"; else mv "$VESKTOP/.glasstty.new" "$VESKTOP/chameleon.theme.css"; fi
+fi
+
+[ -d /Applications/Helium.app ] || exit 0
 mkdir -p "$OUT"
 SCENE=${HELIUM_SCENE:-cat} # the wallpaper to draw on the new tab page
 awk -v scene="$SCENE" -v version="2.$(($(date +%s) / 65536)).$(($(date +%s) % 65536))" '

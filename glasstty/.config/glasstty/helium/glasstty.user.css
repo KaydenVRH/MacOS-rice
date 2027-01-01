@@ -1,24 +1,24 @@
 /* ==UserStyle==
 @name         glasstty
 @namespace    github.com/KaydenVRH
-@version      1.1.0
+@version      1.2.0
 @description  Web pages that look like they run on tty1: the console font, square corners and glasstty's themes.
 @author       KaydenVRH
 @updateURL    https://raw.githubusercontent.com/KaydenVRH/MacOS-rice/main/glasstty/.config/glasstty/helium/glasstty.user.css
 @preprocessor uso
-@advanced dropdown theme "Theme" {
-purple "purple" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#0e0718;--gt-fg:#d0c0ee;--gt-accent:#b26bff;--gt-ink:#12091f;--gt-notice:#ff8bd8;--gt-bar:#1c102e;--gt-bar-fg:#d9c9f5;--gt-raised:#3d2466;--gt-muted:#af9dd0;--gt-line:#5f4488;--gt-red:#ff86ab;--gt-green:#a5f0c4;--gt-yellow:#ffb86b;--gt-blue:#a3a5ff;--gt-cyan:#a6e6ff; EOT;
-vga "vga" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#000000;--gt-fg:#aaaaaa;--gt-accent:#00aa00;--gt-ink:#000000;--gt-notice:#ffff55;--gt-bar:#101c10;--gt-bar-fg:#cccccc;--gt-raised:#1f3a1f;--gt-muted:#929b92;--gt-line:#555555;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
-tmux "tmux" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#000000;--gt-fg:#aaaaaa;--gt-accent:#00aa00;--gt-ink:#000000;--gt-notice:#ffff55;--gt-bar:#101c10;--gt-bar-fg:#cccccc;--gt-raised:#1f3a1f;--gt-muted:#929b92;--gt-line:#555555;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
-archbtw "archbtw" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#212121;--gt-fg:#dddddd;--gt-accent:#00ffd6;--gt-ink:#212121;--gt-notice:#ffcb6b;--gt-bar:#212121;--gt-bar-fg:#dddddd;--gt-raised:#3a3a3a;--gt-muted:#afafaf;--gt-line:#6a6a6a;--gt-red:#ff869a;--gt-green:#ddffa7;--gt-yellow:#ffe585;--gt-blue:#9cc4ff;--gt-cyan:#a3f7ff; EOT;
-amber "amber" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#100800;--gt-fg:#ffb000;--gt-accent:#ffb000;--gt-ink:#100800;--gt-notice:#ffe0a0;--gt-bar:#241300;--gt-bar-fg:#ffc850;--gt-raised:#4a2c00;--gt-muted:#d49209;--gt-line:#6b4400;--gt-red:#ff8c1a;--gt-green:#ffc233;--gt-yellow:#ffd060;--gt-blue:#cc8a1f;--gt-cyan:#ffc850; EOT;
-phosphor "phosphor" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#001200;--gt-fg:#33ff66;--gt-accent:#33ff66;--gt-ink:#001200;--gt-notice:#ccffd8;--gt-bar:#002b0a;--gt-bar-fg:#80ffa0;--gt-raised:#0a4a1c;--gt-muted:#31d25c;--gt-line:#0d5c22;--gt-red:#40cc66;--gt-green:#80ffa0;--gt-yellow:#a0ffb8;--gt-blue:#2e9e50;--gt-cyan:#8cffaa; EOT;
-norton "norton" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#0000aa;--gt-fg:#55ffff;--gt-accent:#ffff55;--gt-ink:#0000aa;--gt-notice:#ff5555;--gt-bar:#00aaaa;--gt-bar-fg:#000000;--gt-raised:#55ffff;--gt-muted:#269898;--gt-line:#00aaaa;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
-c64 "c64" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#40318d;--gt-fg:#a59ade;--gt-accent:#c9c2f5;--gt-ink:#40318d;--gt-notice:#c9d487;--gt-bar:#352879;--gt-bar-fg:#d8d2ff;--gt-raised:#5a4bb0;--gt-muted:#9f94da;--gt-line:#7869c4;--gt-red:#cb7e75;--gt-green:#9ae29b;--gt-yellow:#e8f0a8;--gt-blue:#a59ade;--gt-cyan:#a0e4ea; EOT;
-bsd "bsd" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#000000;--gt-fg:#aaaaaa;--gt-accent:#5555ff;--gt-ink:#ffffff;--gt-notice:#ff5555;--gt-bar:#0000aa;--gt-bar-fg:#ffffff;--gt-raised:#3333cc;--gt-muted:#aaaad9;--gt-line:#555555;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
-paper "paper" <<<EOT color-scheme:light;--gt-dark:0;--gt-bg:#eee8d5;--gt-fg:#2b2b2b;--gt-accent:#2b2b2b;--gt-ink:#eee8d5;--gt-notice:#a8201a;--gt-bar:#d9d1b8;--gt-bar-fg:#2b2b2b;--gt-raised:#c2b99c;--gt-muted:#4e4b42;--gt-line:#a8a08a;--gt-red:#a8201a;--gt-green:#3d6b1f;--gt-yellow:#8a6100;--gt-blue:#1f4e8c;--gt-cyan:#14696b; EOT;
-gruvbox "gruvbox" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#282828;--gt-fg:#ebdbb2;--gt-accent:#b8bb26;--gt-ink:#282828;--gt-notice:#fabd2f;--gt-bar:#1d2021;--gt-bar-fg:#ebdbb2;--gt-raised:#3c3836;--gt-muted:#c6b799;--gt-line:#665c54;--gt-red:#fb4934;--gt-green:#b8bb26;--gt-yellow:#fabd2f;--gt-blue:#83a598;--gt-cyan:#8ec07c; EOT;
-dracula "dracula" <<<EOT color-scheme:dark;--gt-dark:1;--gt-bg:#282a36;--gt-fg:#f8f8f2;--gt-accent:#bd93f9;--gt-ink:#282a36;--gt-notice:#ff79c6;--gt-bar:#21222c;--gt-bar-fg:#f8f8f2;--gt-raised:#44475a;--gt-muted:#bcc2db;--gt-line:#6272a4;--gt-red:#ff6e6e;--gt-green:#69ff94;--gt-yellow:#ffffa5;--gt-blue:#d6acff;--gt-cyan:#a4ffff; EOT;
+@advanced dropdown theme "Theme (when the colours add-on is off)" {
+purple "purple" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#0e0718;--gt-fg:#d0c0ee;--gt-accent:#b26bff;--gt-ink:#12091f;--gt-notice:#ff8bd8;--gt-bar:#1c102e;--gt-bar-fg:#d9c9f5;--gt-raised:#3d2466;--gt-muted:#af9dd0;--gt-line:#5f4488;--gt-red:#ff86ab;--gt-green:#a5f0c4;--gt-yellow:#ffd59b;--gt-blue:#a3a5ff;--gt-cyan:#a6e6ff; EOT;
+vga "vga" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#000000;--gt-fg:#aaaaaa;--gt-accent:#00aa00;--gt-ink:#000000;--gt-notice:#ffff55;--gt-bar:#101c10;--gt-bar-fg:#cccccc;--gt-raised:#1f3a1f;--gt-muted:#929b92;--gt-line:#555555;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
+tmux "tmux" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#000000;--gt-fg:#aaaaaa;--gt-accent:#00aa00;--gt-ink:#000000;--gt-notice:#ffff55;--gt-bar:#101c10;--gt-bar-fg:#cccccc;--gt-raised:#1f3a1f;--gt-muted:#929b92;--gt-line:#555555;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
+archbtw "archbtw" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#212121;--gt-fg:#dddddd;--gt-accent:#00ffd6;--gt-ink:#212121;--gt-notice:#ffcb6b;--gt-bar:#212121;--gt-bar-fg:#dddddd;--gt-raised:#3a3a3a;--gt-muted:#afafaf;--gt-line:#6a6a6a;--gt-red:#ff869a;--gt-green:#ddffa7;--gt-yellow:#ffe585;--gt-blue:#9cc4ff;--gt-cyan:#a3f7ff; EOT;
+amber "amber" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#100800;--gt-fg:#ffb000;--gt-accent:#ffb000;--gt-ink:#100800;--gt-notice:#ffe0a0;--gt-bar:#241300;--gt-bar-fg:#ffc850;--gt-raised:#4a2c00;--gt-muted:#d49209;--gt-line:#6b4400;--gt-red:#ff8c1a;--gt-green:#ffc233;--gt-yellow:#ffd060;--gt-blue:#cc8a1f;--gt-cyan:#ffc850; EOT;
+phosphor "phosphor" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#001200;--gt-fg:#33ff66;--gt-accent:#33ff66;--gt-ink:#001200;--gt-notice:#ccffd8;--gt-bar:#002b0a;--gt-bar-fg:#80ffa0;--gt-raised:#0a4a1c;--gt-muted:#31d25c;--gt-line:#0d5c22;--gt-red:#40cc66;--gt-green:#80ffa0;--gt-yellow:#a0ffb8;--gt-blue:#2e9e50;--gt-cyan:#8cffaa; EOT;
+norton "norton" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#0000aa;--gt-fg:#55ffff;--gt-accent:#ffff55;--gt-ink:#0000aa;--gt-notice:#ff5555;--gt-bar:#00aaaa;--gt-bar-fg:#000000;--gt-raised:#55ffff;--gt-muted:#269898;--gt-line:#00aaaa;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
+c64 "c64" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#40318d;--gt-fg:#a59ade;--gt-accent:#c9c2f5;--gt-ink:#40318d;--gt-notice:#c9d487;--gt-bar:#352879;--gt-bar-fg:#d8d2ff;--gt-raised:#5a4bb0;--gt-muted:#9f94da;--gt-line:#7869c4;--gt-red:#cb7e75;--gt-green:#9ae29b;--gt-yellow:#e8f0a8;--gt-blue:#a59ade;--gt-cyan:#a0e4ea; EOT;
+bsd "bsd" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#000000;--gt-fg:#aaaaaa;--gt-accent:#5555ff;--gt-ink:#ffffff;--gt-notice:#ff5555;--gt-bar:#0000aa;--gt-bar-fg:#ffffff;--gt-raised:#3333cc;--gt-muted:#aaaad9;--gt-line:#555555;--gt-red:#ff5555;--gt-green:#55ff55;--gt-yellow:#ffff55;--gt-blue:#5555ff;--gt-cyan:#55ffff; EOT;
+paper "paper" <<<EOT --gt-scheme:light;--gt-dark:0;--gt-bg:#eee8d5;--gt-fg:#2b2b2b;--gt-accent:#2b2b2b;--gt-ink:#eee8d5;--gt-notice:#a8201a;--gt-bar:#d9d1b8;--gt-bar-fg:#2b2b2b;--gt-raised:#c2b99c;--gt-muted:#4e4b42;--gt-line:#a8a08a;--gt-red:#a8201a;--gt-green:#3d6b1f;--gt-yellow:#8a6100;--gt-blue:#1f4e8c;--gt-cyan:#14696b; EOT;
+gruvbox "gruvbox" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#282828;--gt-fg:#ebdbb2;--gt-accent:#b8bb26;--gt-ink:#282828;--gt-notice:#fabd2f;--gt-bar:#1d2021;--gt-bar-fg:#ebdbb2;--gt-raised:#3c3836;--gt-muted:#c6b799;--gt-line:#665c54;--gt-red:#fb4934;--gt-green:#b8bb26;--gt-yellow:#fabd2f;--gt-blue:#83a598;--gt-cyan:#8ec07c; EOT;
+dracula "dracula" <<<EOT --gt-scheme:dark;--gt-dark:1;--gt-bg:#282a36;--gt-fg:#f8f8f2;--gt-accent:#bd93f9;--gt-ink:#282a36;--gt-notice:#ff79c6;--gt-bar:#21222c;--gt-bar-fg:#f8f8f2;--gt-raised:#44475a;--gt-muted:#bcc2db;--gt-line:#6272a4;--gt-red:#ff6e6e;--gt-green:#69ff94;--gt-yellow:#ffffa5;--gt-blue:#d6acff;--gt-cyan:#a4ffff; EOT;
 }
 @advanced dropdown font "Console font" {
 all "On every page" <<<EOT .gt-font-on, html EOT;
@@ -37,7 +37,7 @@ site "As the site has them" <<<EOT .gt-corners-off EOT;
 
 /* ------------------------------------------------------------------ every page */
 @-moz-document regexp("https?://.*") {
-	:root { /*[[theme]]*/ --gt-hover: color-mix(in srgb, var(--gt-raised) 55%, var(--gt-bg)); --gt-soft: color-mix(in srgb, var(--gt-line) 60%, transparent); }
+	:root { /*[[theme]]*/ color-scheme: var(--gt-scheme); --gt-hover: color-mix(in srgb, var(--gt-raised) 55%, var(--gt-bg)); --gt-soft: color-mix(in srgb, var(--gt-line) 60%, transparent); }
 
 	::selection { background: var(--gt-accent) !important; color: var(--gt-ink) !important; }
 	:root { accent-color: var(--gt-accent); scrollbar-color: var(--gt-line) var(--gt-bg) !important; }
